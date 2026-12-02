@@ -15,6 +15,3 @@
 5. The totals show an extra column with the amounts in the company currency.
 6. If the rate of the invoice date changes while the invoice is in draft, a
    warning appears. Click *Recalcular tasa* to apply the current rate.
-
-To review the changes made to an exchange rate, open the rate and check its
-chatter.

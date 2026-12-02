@@ -1092,34 +1092,3 @@ class TestAccountCurrency(AccountTestInvoicingCommon):
         self.assertAlmostEqual(line.price_subtotal_currency, 40.0)
         self.assertAlmostEqual(line.currency_rate, 2.5)
         self.assertAlmostEqual(abs(line.balance), 40.0)
-
-
-@tagged("post_install", "-at_install")
-class TestResCurrencyRate(AccountTestInvoicingCommon):
-    def test_rate_change_is_tracked(self):
-        currency = self.setup_other_currency("EUR", rates=[])
-        rates = self.env["res.currency.rate"].with_context(
-            tracking_disable=False, mail_notrack=False
-        )
-        rate = rates.create(
-            {
-                "currency_id": currency.id,
-                "name": fields.Date.context_today(self.env.user),
-                "rate": 2.0,
-                "company_id": self.env.company.id,
-            }
-        )
-        self.env.flush_all()
-        self.env.cr.flush()
-        rate.rate = 3.0
-        self.env.flush_all()
-        self.env.cr.flush()
-        tracking = self.env["mail.tracking.value"].search(
-            [
-                ("mail_message_id.model", "=", "res.currency.rate"),
-                ("mail_message_id.res_id", "=", rate.id),
-                ("field_id.name", "=", "rate"),
-            ]
-        )
-        self.assertEqual(tracking.old_value_float, 2.0)
-        self.assertEqual(tracking.new_value_float, 3.0)

@@ -9,10 +9,8 @@
     "category": "Accounting/Accounting",
     "depends": [
         "account",
-        "mail",
     ],
     "data": [
-        "views/res_currency_views.xml",
         "views/account_move_views.xml",
     ],
     "assets": {
@@ -24,6 +22,4 @@
     },
     "license": "AGPL-3",
     "installable": True,
-    "pre_init_hook": "pre_init_hook",
-    "post_init_hook": "post_init_hook",
 }
