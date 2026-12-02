@@ -1,0 +1,86 @@
+.o_form_view .o_group.row:has(.o_account_currency_tax_totals) {
+    > :first-child {
+        flex: 1 1 auto;
+        max-width: 100%;
+        min-width: 0;
+        width: auto;
+    }
+
+    > :has(.o_account_currency_tax_totals) {
+        flex: 0 0 auto;
+        margin-left: auto;
+        margin-right: 0;
+        max-width: 100%;
+        width: max-content;
+    }
+}
+
+.o_form_view .oe_subtotal_footer:has(.o_account_currency_tax_totals),
+.o_form_view .oe_subtotal_footer:has(.o_account_currency_tax_totals_responsive) {
+    grid-template-columns: max-content;
+    justify-items: end;
+    margin-left: auto;
+    margin-right: 0;
+    width: max-content;
+}
+
+.o_form_view .oe_subtotal_footer:has(.o_account_currency_tax_totals) .o_field_widget,
+.o_form_view
+    .oe_subtotal_footer:has(.o_account_currency_tax_totals_responsive)
+    .o_field_widget {
+    display: flex;
+    justify-content: flex-end;
+    margin-left: auto;
+    width: max-content;
+}
+
+.o_account_currency_tax_totals {
+    float: none;
+    margin-left: auto;
+    width: max-content;
+}
+
+.o_account_currency_tax_totals_responsive {
+    margin-left: auto;
+    max-width: 28rem;
+    width: 100%;
+
+    .o_account_currency_tax_totals_line {
+        align-items: baseline;
+        column-gap: 1rem;
+        display: flex;
+        justify-content: space-between;
+        padding-bottom: 0.2rem;
+
+        .o_form_label {
+            white-space: normal;
+        }
+
+        .o_list_monetary {
+            text-align: right;
+            white-space: nowrap;
+        }
+    }
+
+    .o_account_currency_tax_totals_total {
+        border-top: 1px solid var(--o-border-color, #dee2e6);
+        font-weight: bold;
+        margin-top: 0.15rem;
+        padding-top: 0.25rem;
+    }
+}
+
+@include media-breakpoint-down(md) {
+    .o_form_view
+        .o_group.row:has(.o_account_currency_tax_totals_responsive)
+        > :has(.o_account_currency_tax_totals_responsive),
+    .o_form_view .oe_subtotal_footer:has(.o_account_currency_tax_totals_responsive) {
+        max-width: 100%;
+        width: 100%;
+
+        .o_field_widget {
+            max-width: 100%;
+            width: 100%;
+        }
+    }
+}

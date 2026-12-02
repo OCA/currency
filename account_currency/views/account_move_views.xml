@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_move_form" model="ir.ui.view">
+        <field name="name">account.move.form.account.currency</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form" />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//div[@name='currency_conversion_div']//field[@name='invoice_currency_rate']"
+                position="attributes"
+            >
+                <attribute name="readonly">
+                    state != 'draft' or move_type not in ('in_invoice', 'in_refund', 'in_receipt')
+                </attribute>
+            </xpath>
+            <xpath expr="//div[@name='currency_conversion_div']" position="after">
+                <div
+                    class="alert alert-warning d-flex align-items-center flex-wrap gap-2"
+                    role="alert"
+                    invisible="state != 'draft' or move_type == 'entry' or currency_id == company_currency_id or not currency_rate_outdated"
+                >
+                    <span>
+                        The exchange rate of this invoice does not match the
+                        rate for the invoice date.
+                    </span>
+                    <button
+                        type="object"
+                        name="refresh_invoice_currency_rate"
+                        string="Refresh Rate"
+                        class="btn btn-link p-0"
+                    />
+                    <field name="currency_rate_outdated" invisible="1" />
+                </div>
+                <div
+                    class="d-flex gap-1 text-muted mt-1"
+                    invisible="currency_id == company_currency_id or not inverse_currency_rate"
+                >
+                    <span>1</span>
+                    <field
+                        name="currency_id"
+                        readonly="True"
+                        options="{'no_open': True}"
+                        class="w-auto"
+                    />
+                    <span>=</span>
+                    <field
+                        name="inverse_currency_rate"
+                        digits="[12,6]"
+                        readonly="state != 'draft' or move_type not in ('in_invoice', 'in_refund', 'in_receipt')"
+                    />
+                    <field
+                        name="company_currency_id"
+                        readonly="True"
+                        options="{'no_open': True}"
+                        class="w-auto"
+                    />
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='tax_totals']/.." position="after">
+                <field name="lines_with_rate_difference" invisible="1" />
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']//list" position="attributes">
+                <attribute name="decoration-danger">warning_rate_difference</attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='invoice_line_ids']//list//field[@name='price_unit']"
+                position="after"
+            >
+                <field
+                    name="price_unit_company_currency"
+                    readonly="parent.state != 'draft' or parent.move_type not in ('in_invoice', 'in_refund', 'in_receipt')"
+                    column_invisible="parent.currency_id == parent.company_currency_id"
+                />
+            </xpath>
+            <xpath
+                expr="//field[@name='invoice_line_ids']//form//field[@name='price_unit']"
+                position="after"
+            >
+                <field
+                    name="price_unit_company_currency"
+                    readonly="parent.state != 'draft' or parent.move_type not in ('in_invoice', 'in_refund', 'in_receipt')"
+                    invisible="parent.currency_id == parent.company_currency_id"
+                />
+            </xpath>
+            <xpath
+                expr="//field[@name='invoice_line_ids']//list//field[@name='price_subtotal']"
+                position="after"
+            >
+                <field
+                    name="price_subtotal_currency"
+                    readonly="parent.state != 'draft'"
+                    column_invisible="parent.currency_id == parent.company_currency_id or (parent.move_type not in ('in_invoice', 'in_refund', 'in_receipt') and parent.company_price_include == 'tax_included')"
+                />
+                <field
+                    name="price_total_currency"
+                    readonly="parent.state != 'draft'"
+                    column_invisible="parent.currency_id == parent.company_currency_id or parent.move_type in ('in_invoice', 'in_refund', 'in_receipt') or parent.company_price_include == 'tax_excluded'"
+                />
+                <field name="warning_rate_difference" column_invisible="1" />
+                <field name="has_rate_difference" column_invisible="1" />
+                <field name="manually_price_subtotal_currency" column_invisible="1" />
+                <field
+                    name="manually_price_unit_company_currency"
+                    column_invisible="1"
+                />
+                <button
+                    name="reset_price_subtotal_currency"
+                    string="Reset"
+                    type="object"
+                    icon="fa-refresh"
+                    column_invisible="parent.currency_id == parent.company_currency_id"
+                    invisible="not manually_price_subtotal_currency or parent.state != 'draft'"
+                />
+                <field name="currency_rate" column_invisible="1" />
+            </xpath>
+            <xpath
+                expr="//field[@name='invoice_line_ids']//form//field[@name='price_subtotal']"
+                position="after"
+            >
+                <field
+                    name="price_subtotal_currency"
+                    readonly="parent.state != 'draft'"
+                    invisible="parent.currency_id == parent.company_currency_id or (parent.move_type not in ('in_invoice', 'in_refund', 'in_receipt') and parent.company_price_include == 'tax_included')"
+                />
+                <field
+                    name="price_total_currency"
+                    readonly="parent.state != 'draft'"
+                    invisible="parent.currency_id == parent.company_currency_id or parent.move_type in ('in_invoice', 'in_refund', 'in_receipt') or parent.company_price_include == 'tax_excluded'"
+                />
+                <field name="manually_price_subtotal_currency" invisible="1" />
+                <field name="manually_price_unit_company_currency" invisible="1" />
+                <button
+                    name="reset_price_subtotal_currency"
+                    string="Reset company currency"
+                    type="object"
+                    icon="fa-refresh"
+                    invisible="parent.currency_id == parent.company_currency_id or not manually_price_subtotal_currency or parent.state != 'draft'"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
