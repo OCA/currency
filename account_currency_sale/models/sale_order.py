@@ -4,6 +4,7 @@ from odoo import api, models
 
 
 class SaleOrder(models.Model):
+    _name = "sale.order"
     _inherit = ["sale.order", "account.currency.order.mixin"]
 
     @api.depends_context("lang")

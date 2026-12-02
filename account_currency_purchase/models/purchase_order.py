@@ -4,6 +4,7 @@ from odoo import api, models
 
 
 class PurchaseOrder(models.Model):
+    _name = "purchase.order"
     _inherit = ["purchase.order", "account.currency.order.mixin"]
 
     def _account_currency_stub_move_type(self):

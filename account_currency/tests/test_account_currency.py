@@ -6,8 +6,8 @@ from odoo.tools import float_round
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
-# BCV-like document rate used by fractional / multi-product cases (foreign per company).
-BCV_LIKE_RATE = 0.0011283789448551056
+# Fractional document rate used by fractional and multi-product cases.
+FRACTIONAL_RATE = 0.0011283789448551056
 
 
 @tagged("post_install", "-at_install")
@@ -508,7 +508,7 @@ class TestAccountCurrency(AccountTestInvoicingCommon):
     def _company_base_from_foreign_unit(self, price_unit, quantity=1.0, discount=0.0):
         """Expected company-currency base under the rounded foreign unit price."""
         prec = self.env["decimal.precision"].precision_get("Product Price")
-        company_pu = float_round(price_unit / BCV_LIKE_RATE, precision_digits=prec)
+        company_pu = float_round(price_unit / FRACTIONAL_RATE, precision_digits=prec)
         return self.env.company.currency_id.round(
             company_pu * quantity * (1.0 - discount / 100.0)
         )
@@ -523,7 +523,7 @@ class TestAccountCurrency(AccountTestInvoicingCommon):
         tax = self._sale_percent_tax(16)
         currency = self.setup_other_currency(
             "EUR",
-            rates=[("2026-10-01", BCV_LIKE_RATE)],
+            rates=[("2026-10-01", FRACTIONAL_RATE)],
         )
         self.assertNotEqual(currency, self.env.company.currency_id)
         invoice = self.env["account.move"].create(
@@ -554,7 +554,9 @@ class TestAccountCurrency(AccountTestInvoicingCommon):
             expected_base + expected_tax
         )
         self.assertAlmostEqual(line.price_subtotal, 1.43, places=2)
-        self.assertAlmostEqual(invoice.invoice_currency_rate, BCV_LIKE_RATE, places=12)
+        self.assertAlmostEqual(
+            invoice.invoice_currency_rate, FRACTIONAL_RATE, places=12
+        )
         self.assertAlmostEqual(line.price_subtotal_currency, expected_base, places=2)
         self.assertAlmostEqual(line.price_total_currency, expected_total, places=2)
         self.assertAlmostEqual(
@@ -578,11 +580,11 @@ class TestAccountCurrency(AccountTestInvoicingCommon):
             abs(invoice.amount_total_signed), expected_total, places=2
         )
 
-    def _bcv_like_currency(self):
+    def _fractional_currency(self):
         self.env.company.tax_calculation_rounding_method = "round_globally"
         currency = self.setup_other_currency(
             "EUR",
-            rates=[("2026-10-01", BCV_LIKE_RATE)],
+            rates=[("2026-10-01", FRACTIONAL_RATE)],
         )
         self.assertNotEqual(currency, self.env.company.currency_id)
         return currency
@@ -619,7 +621,9 @@ class TestAccountCurrency(AccountTestInvoicingCommon):
             lambda line: line.display_type == "product"
         )
         self.assertEqual(len(product_lines), len(line_specs))
-        self.assertAlmostEqual(invoice.invoice_currency_rate, BCV_LIKE_RATE, places=12)
+        self.assertAlmostEqual(
+            invoice.invoice_currency_rate, FRACTIONAL_RATE, places=12
+        )
         company = self.env.company.currency_id
         expected_bases = []
         for line, spec in zip(product_lines, line_specs, strict=True):
@@ -643,7 +647,7 @@ class TestAccountCurrency(AccountTestInvoicingCommon):
 
     def test_multi_product_same_tax_fractional_units(self):
         """Several lines @16% with fractional USD units follow pu_bs bases."""
-        currency = self._bcv_like_currency()
+        currency = self._fractional_currency()
         tax16 = self._sale_percent_tax(16)
         specs = [
             {
@@ -701,7 +705,7 @@ class TestAccountCurrency(AccountTestInvoicingCommon):
 
     def test_multi_product_mixed_tax_rates_fractional_units(self):
         """Lines with 16%, 8% and exempt keep per-line company base and taxes."""
-        currency = self._bcv_like_currency()
+        currency = self._fractional_currency()
         tax16 = self._sale_percent_tax(16)
         tax8 = self._sale_percent_tax(8)
         tax0 = self._sale_percent_tax(0)
@@ -777,7 +781,7 @@ class TestAccountCurrency(AccountTestInvoicingCommon):
 
     def test_multi_product_mixed_taxes_reject_unrounded_company_base(self):
         """Guard: mixed taxes follow pu_bs company bases, not foreign/rate alone."""
-        currency = self._bcv_like_currency()
+        currency = self._fractional_currency()
         tax16 = self._sale_percent_tax(16)
         tax8 = self._sale_percent_tax(8)
         specs = [
@@ -1048,7 +1052,7 @@ class TestAccountCurrency(AccountTestInvoicingCommon):
         tax = self._included_percent_tax(16)
         currency = self.setup_other_currency(
             "EUR",
-            rates=[("2026-10-01", BCV_LIKE_RATE)],
+            rates=[("2026-10-01", FRACTIONAL_RATE)],
         )
         price_unit = 1.43234234 * 1.16
         foreign = self._create_taxed_move(

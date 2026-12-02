@@ -6,7 +6,7 @@ from odoo.tests import tagged
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
 # Document rate (company currency per foreign unit).
-FERREAGRO_LIKE_RATE = 0.0011462727737176158
+FRACTIONAL_RATE = 0.0011462727737176158
 
 
 @tagged("post_install", "-at_install")
@@ -187,8 +187,8 @@ class TestSaleTaxTotalsCompany(AccountTestInvoicingCommon):
             inv_totals["total_amount"], so_totals["total_amount"], places=2
         )
 
-    def test_sale_tax_totals_ferreagro_like_fractional_prices(self):
-        """Regression S11562: subtotal/rate must not drive the SO company footer."""
+    def test_sale_tax_totals_fractional_prices(self):
+        """Fractional subtotal/rate must not drive the SO company footer."""
         tax_0 = self._sale_tax_0()
         tax_16 = self._sale_tax_16()
         ves = self.setup_other_currency(
@@ -199,27 +199,31 @@ class TestSaleTaxTotalsCompany(AccountTestInvoicingCommon):
         usd = self.setup_other_currency(
             "USD",
             rates=[
-                ("2016-01-01", FERREAGRO_LIKE_RATE),
-                ("2026-10-06", FERREAGRO_LIKE_RATE),
+                ("2016-01-01", FRACTIONAL_RATE),
+                ("2026-10-06", FRACTIONAL_RATE),
             ],
         )
         products = [
             self.env["product.product"].create(
                 {
-                    "name": "BUS9115",
+                    "name": "Product A",
                     "list_price": 0.83,
                     "taxes_id": [(6, 0, tax_16.ids)],
                 }
             ),
             self.env["product.product"].create(
                 {
-                    "name": "AM50X11/2",
+                    "name": "Product B",
                     "list_price": 4.0,
                     "taxes_id": [(6, 0, tax_0.ids)],
                 }
             ),
             self.env["product.product"].create(
-                {"name": "413306", "list_price": 0.87, "taxes_id": [(6, 0, tax_16.ids)]}
+                {
+                    "name": "Product C",
+                    "list_price": 0.87,
+                    "taxes_id": [(6, 0, tax_16.ids)],
+                }
             ),
         ]
         lines = [
@@ -247,7 +251,7 @@ class TestSaleTaxTotalsCompany(AccountTestInvoicingCommon):
             }
         )
         self.assertAlmostEqual(order.amount_total, 6.81, places=2)
-        self.assertAlmostEqual(order.currency_rate, FERREAGRO_LIKE_RATE, places=10)
+        self.assertAlmostEqual(order.currency_rate, FRACTIONAL_RATE, places=10)
         company = order.company_id.currency_id
         naive_base = 0.0
         for line in order.order_line:
