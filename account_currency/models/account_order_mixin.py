@@ -1,7 +1,6 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
 from odoo import models
-from odoo.tools import float_is_zero
 
 
 class AccountCurrencyOrderMixin(models.AbstractModel):
@@ -169,11 +168,8 @@ class AccountCurrencyOrderMixin(models.AbstractModel):
             tax_amount = company_currency.round(tax_amount + subtotal_tax)
             base_amount = company_currency.round(base_amount + subtotal_base)
 
-        if float_is_zero(base_amount, precision_rounding=company_currency.rounding):
-            base_amount = total_base
-        else:
-            # Keep untaxed lines in the company base (tax groups omit them).
-            base_amount = total_base
+        # Keep untaxed lines in the company base (tax groups omit them).
+        base_amount = total_base
 
         totals["subtotals"] = subtotals
         totals["base_amount"] = base_amount

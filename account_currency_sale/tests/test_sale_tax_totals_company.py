@@ -1,5 +1,7 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
+from types import SimpleNamespace
+
 from odoo import fields
 from odoo.tests import tagged
 
@@ -50,6 +52,22 @@ class TestSaleTaxTotalsCompany(AccountTestInvoicingCommon):
         )
         return self.percent_tax(
             16.0,
+            type_tax_use="sale",
+            tax_group_id=tax_group.id,
+            country_id=country.id,
+        )
+
+    def _sale_tax_8(self):
+        country = self.env.company.account_fiscal_country_id
+        tax_group = self.env["account.tax.group"].create(
+            {
+                "name": "Sale Test IVA 8",
+                "company_id": self.env.company.id,
+                "country_id": country.id,
+            }
+        )
+        return self.percent_tax(
+            8.0,
             type_tax_use="sale",
             tax_group_id=tax_group.id,
             country_id=country.id,
@@ -274,3 +292,173 @@ class TestSaleTaxTotalsCompany(AccountTestInvoicingCommon):
         self.assertAlmostEqual(
             so_totals["total_amount"], inv_totals["total_amount"], places=2
         )
+
+    def test_sale_tax_totals_company_currency(self):
+        tax_16 = self._sale_tax_16()
+        order = self.env["sale.order"].create(
+            {
+                "partner_id": self.partner_a.id,
+                "date_order": fields.Datetime.to_datetime("2024-01-10 10:00:00"),
+                "currency_id": self.env.company.currency_id.id,
+                "order_line": [
+                    (
+                        0,
+                        0,
+                        {
+                            "product_id": self.product.id,
+                            "name": "Company line",
+                            "product_uom_qty": 2.0,
+                            "price_unit": 50.0,
+                            "tax_ids": [(6, 0, tax_16.ids)],
+                        },
+                    )
+                ],
+            }
+        )
+        totals = order.tax_totals
+        self.assertFalse(totals.get("display_in_company_currency"))
+        self.assertAlmostEqual(totals["base_amount"], 100.0, places=2)
+        self.assertAlmostEqual(totals["tax_amount"], 16.0, places=2)
+        line = order.order_line.filtered(lambda order_line: not order_line.display_type)
+        self.assertAlmostEqual(
+            order._account_currency_line_company_subtotal(line), 100.0, places=2
+        )
+
+    def test_sale_tax_totals_included_tax(self):
+        country = self.env.company.account_fiscal_country_id
+        tax_group = self.env["account.tax.group"].create(
+            {
+                "name": "Sale Included Group",
+                "company_id": self.env.company.id,
+                "country_id": country.id,
+            }
+        )
+        tax = self.env["account.tax"].create(
+            {
+                "name": "Sale Included 16",
+                "amount": 16.0,
+                "amount_type": "percent",
+                "type_tax_use": "sale",
+                "price_include_override": "tax_included",
+                "tax_group_id": tax_group.id,
+                "country_id": country.id,
+            }
+        )
+        order = self.env["sale.order"].create(
+            {
+                "partner_id": self.partner_a.id,
+                "date_order": fields.Datetime.to_datetime("2024-01-10 10:00:00"),
+                "pricelist_id": self.pricelist.id,
+                "currency_id": self.foreign_currency.id,
+                "order_line": [
+                    (
+                        0,
+                        0,
+                        {
+                            "product_id": self.product.id,
+                            "name": "Included line",
+                            "product_uom_qty": 1.0,
+                            "price_unit": 116.0,
+                            "tax_ids": [(6, 0, tax.ids)],
+                        },
+                    )
+                ],
+            }
+        )
+        totals = order.tax_totals
+        self.assertAlmostEqual(totals["base_amount"], 50.0, places=2)
+        self.assertAlmostEqual(totals["tax_amount"], 8.0, places=2)
+        self.assertAlmostEqual(totals["total_amount"], 58.0, places=2)
+
+    def test_align_tax_totals_edge_groups(self):
+        tax_16 = self._sale_tax_16()
+        tax_8 = self._sale_tax_8()
+        order = self.env["sale.order"].create(
+            {
+                "partner_id": self.partner_a.id,
+                "date_order": fields.Datetime.to_datetime("2024-01-10 10:00:00"),
+                "pricelist_id": self.pricelist.id,
+                "currency_id": self.foreign_currency.id,
+                "order_line": [
+                    (
+                        0,
+                        0,
+                        {
+                            "product_id": self.product.id,
+                            "name": "Edge line",
+                            "product_uom_qty": 1.0,
+                            "price_unit": 100.0,
+                            "tax_ids": [(6, 0, (tax_16 + tax_8).ids)],
+                        },
+                    )
+                ],
+            }
+        )
+        company = order.company_id.currency_id
+        self.assertEqual(order._account_currency_align_tax_totals({}), {})
+        subtotal = {
+            "tax_groups": [
+                {"id": 0, "base_amount": 10.0, "tax_amount": 1.0},
+                {
+                    "id": tax_16.tax_group_id.id,
+                    "base_amount_currency": 100.0,
+                    "tax_amount_currency": 16.0,
+                    "base_amount": 80.0,
+                    "tax_amount": 12.8,
+                    "display_base_amount": 10.0,
+                },
+                {
+                    "id": tax_8.tax_group_id.id,
+                    "base_amount_currency": 0.0,
+                    "tax_amount_currency": 0.0,
+                    "base_amount": 20.0,
+                    "tax_amount": 2.0,
+                    "display_base_amount": 10.0,
+                },
+            ]
+        }
+        totals = {"subtotals": [subtotal]}
+        res = order._account_currency_align_tax_totals(totals)
+        groups = res["subtotals"][0]["tax_groups"]
+        self.assertEqual(groups[0]["base_amount"], 10.0)
+        self.assertAlmostEqual(groups[1]["base_amount"], 50.0)
+        self.assertAlmostEqual(groups[1]["tax_amount"], 8.0)
+        self.assertAlmostEqual(groups[1]["display_base_amount"], 50.0)
+        self.assertAlmostEqual(groups[2]["tax_amount"], 5.0)
+        self.assertAlmostEqual(res["base_amount"], 50.0)
+        self.assertAlmostEqual(res["tax_amount"], 14.0)
+        self.assertAlmostEqual(res["total_amount"], 64.0)
+        self.assertEqual(res["company_currency_id"], company.id)
+
+        totals["company_currency_id"] = company.id
+        res = order._account_currency_align_tax_totals(totals)
+        self.assertEqual(res["company_currency_id"], company.id)
+
+    def test_order_mixin_field_fallbacks(self):
+        tax = self._sale_tax_16()
+        order = self.env["sale.order"].new({"partner_id": self.partner_a.id})
+        self.assertEqual(
+            order._account_currency_line_taxes(
+                SimpleNamespace(_fields={"tax_id": True}, tax_id=tax)
+            ),
+            tax,
+        )
+        self.assertEqual(
+            order._account_currency_line_taxes(
+                SimpleNamespace(_fields={"taxes_id": True}, taxes_id=tax)
+            ),
+            tax,
+        )
+        self.assertFalse(
+            order._account_currency_line_taxes(SimpleNamespace(_fields={}))
+        )
+        self.assertEqual(
+            order._account_currency_line_quantity(
+                SimpleNamespace(_fields={"product_qty": True}, product_qty=3.0)
+            ),
+            3.0,
+        )
+
+    def test_empty_sale_order_tax_totals(self):
+        order = self.env["sale.order"].create({"partner_id": self.partner_a.id})
+        order._compute_tax_totals()

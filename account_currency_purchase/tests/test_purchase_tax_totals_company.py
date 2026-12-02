@@ -139,3 +139,7 @@ class TestPurchaseTaxTotalsCompany(AccountTestInvoicingCommon):
         self.assertAlmostEqual(
             bill_totals["total_amount"], po_totals["total_amount"], places=2
         )
+
+    def test_empty_purchase_order_tax_totals(self):
+        order = self.env["purchase.order"].create({"partner_id": self.partner_a.id})
+        order._compute_tax_totals()

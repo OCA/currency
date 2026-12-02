@@ -173,16 +173,10 @@ class AccountMove(models.Model):
             ):
                 totals["same_tax_base"] = False
                 company_currency = move.company_currency_id
-                totals["display_in_company_currency"] = bool(
-                    move.currency_id
-                    and company_currency
-                    and move.currency_id != company_currency
-                )
-                if move.currency_id:
-                    totals["currency_name"] = move.currency_id.name
-                if company_currency:
-                    totals["company_currency_name"] = company_currency.name
-                if company_currency and not totals.get("company_currency_id"):
+                totals["display_in_company_currency"] = True
+                totals["currency_name"] = move.currency_id.name
+                totals["company_currency_name"] = company_currency.name
+                if not totals.get("company_currency_id"):
                     totals["company_currency_id"] = company_currency.id
                 for subtotal in totals.get("subtotals", []):
                     for tax_group in subtotal.get("tax_groups", []):
@@ -244,8 +238,6 @@ class AccountMove(models.Model):
     @api.model
     def _account_currency_drop_invalid_invoice_currency_rate_from_vals(self, vals):
         if vals.get("invoice_currency_rate", 1) > 0:
-            return vals
-        if "invoice_currency_rate" not in vals:
             return vals
         if not self or all(move.state == "draft" for move in self):
             vals = dict(vals)

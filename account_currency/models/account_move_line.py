@@ -212,14 +212,7 @@ class AccountMoveLine(models.Model):
                 rate = abs(line.price_subtotal) / abs(line.price_subtotal_currency)
             else:
                 rate = move.invoice_currency_rate or line.currency_rate or 0.0
-            if (
-                move
-                and move.is_invoice(include_receipts=True)
-                and rate
-                and hasattr(
-                    move, "_account_currency_company_price_unit_from_foreign_unit"
-                )
-            ):
+            if move and move.is_invoice(include_receipts=True) and rate:
                 line.price_unit_company_currency = (
                     move._account_currency_company_price_unit_from_foreign_unit(
                         line.price_unit or 0.0, rate=rate
@@ -594,10 +587,8 @@ class AccountMoveLine(models.Model):
             return 0.0
         move = self.move_id
         rate = move.invoice_currency_rate or self.currency_rate or 0.0
-        if (
-            self.tax_ids
-            and any(tax.price_include for tax in self.tax_ids.flatten_taxes_hierarchy())
-            and hasattr(move, "_account_currency_company_included_line_amounts")
+        if self.tax_ids and any(
+            tax.price_include for tax in self.tax_ids.flatten_taxes_hierarchy()
         ):
             return move._account_currency_company_included_line_amounts(
                 self.price_unit or 0.0,
@@ -615,19 +606,12 @@ class AccountMoveLine(models.Model):
             )
         if not rate:
             return 0.0
-        if hasattr(move, "_account_currency_company_line_subtotal_from_foreign_unit"):
-            return move._account_currency_company_line_subtotal_from_foreign_unit(
-                self.price_unit or 0.0,
-                self.quantity or 0.0,
-                discount=self.discount or 0.0,
-                rate=rate,
-            )
-        foreign_subtotal = self.currency_id.round(
-            (self.price_unit or 0.0)
-            * (self.quantity or 0.0)
-            * (1.0 - (self.discount or 0.0) / 100.0)
+        return move._account_currency_company_line_subtotal_from_foreign_unit(
+            self.price_unit or 0.0,
+            self.quantity or 0.0,
+            discount=self.discount or 0.0,
+            rate=rate,
         )
-        return self.company_currency_id.round(foreign_subtotal / rate)
 
     def _account_currency_company_currency_total_from_foreign_total(self):
         self.ensure_one()
@@ -670,8 +654,6 @@ class AccountMoveLine(models.Model):
         self.ensure_one()
         company = self.company_currency_id
         move = self.move_id
-        if not hasattr(move, "_account_currency_company_included_line_amounts"):
-            return company.round(subtotal_company)
         amounts = move._account_currency_company_included_line_amounts(
             self.price_unit or 0.0,
             self.quantity or 0.0,

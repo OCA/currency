@@ -1092,3 +1092,492 @@ class TestAccountCurrency(AccountTestInvoicingCommon):
         self.assertAlmostEqual(line.price_subtotal_currency, 40.0)
         self.assertAlmostEqual(line.currency_rate, 2.5)
         self.assertAlmostEqual(abs(line.balance), 40.0)
+
+    def _create_company_invoice(self, price_unit=100.0, quantity=1.0, tax=None):
+        return self.env["account.move"].create(
+            {
+                "move_type": "out_invoice",
+                "partner_id": self.partner_a.id,
+                "invoice_date": "2024-01-10",
+                "currency_id": self.env.company.currency_id.id,
+                "invoice_line_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "name": "Company currency line",
+                            "quantity": quantity,
+                            "price_unit": price_unit,
+                            "tax_ids": [(6, 0, tax.ids if tax else [])],
+                        },
+                    )
+                ],
+            }
+        )
+
+    def _create_zero_invoice(self, quantity=1.0, price_unit=0.0):
+        return self.env["account.move"].create(
+            {
+                "move_type": "out_invoice",
+                "partner_id": self.partner_a.id,
+                "invoice_date": "2024-01-10",
+                "currency_id": self.foreign_currency.id,
+                "invoice_line_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "name": "Zero line",
+                            "quantity": quantity,
+                            "price_unit": price_unit,
+                            "tax_ids": [(6, 0, [])],
+                        },
+                    )
+                ],
+            }
+        )
+
+    def _create_refunded_taxed_invoice(self):
+        tax = self._sale_percent_tax(16)
+        invoice = self.env["account.move"].create(
+            {
+                "move_type": "out_invoice",
+                "partner_id": self.partner_a.id,
+                "invoice_date": "2024-01-10",
+                "currency_id": self.foreign_currency.id,
+                "invoice_line_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "name": "Refund basis",
+                            "quantity": 3.0,
+                            "price_unit": 40.0,
+                            "discount": 8.0,
+                            "tax_ids": [(6, 0, tax.ids)],
+                        },
+                    )
+                ],
+            }
+        )
+        invoice.action_post()
+        refund = invoice._reverse_moves(
+            default_values_list=[{"invoice_date": fields.Date.to_date("2024-01-10")}]
+        )
+        return invoice, refund
+
+    def test_company_currency_invoice_amounts(self):
+        invoice = self._create_company_invoice(price_unit=50.0, quantity=2.0)
+        line = invoice.invoice_line_ids
+        self.assertAlmostEqual(line.price_subtotal_currency, 100.0)
+        self.assertAlmostEqual(line.price_total_currency, 100.0)
+        self.assertAlmostEqual(line.price_unit_company_currency, 50.0)
+        line.write({"price_unit_company_currency": 60.0})
+        self.assertFalse(line.manually_price_unit_company_currency)
+        line.price_unit_company_currency = 50.0
+        line._onchange_price_unit_company_currency()
+        line._onchange_price_subtotal_currency()
+        invoice._account_currency_apply_rounded_foreign_price_unit(line, {})
+        self.assertAlmostEqual(
+            invoice._account_currency_company_price_unit_from_foreign_unit(50.0),
+            50.0,
+        )
+        self.assertFalse(invoice._account_currency_reapply_rate_from_prices())
+        self.assertAlmostEqual(
+            line._account_currency_company_currency_total_at_invoice_rate(), 100.0
+        )
+        self.assertAlmostEqual(line._account_currency_company_currency_total(), 100.0)
+
+    def test_manual_company_total_inverse(self):
+        invoice = self._create_invoice()
+        line = invoice.invoice_line_ids
+        line.write({"price_total_currency": 60.0})
+        self.assertTrue(line.manually_price_subtotal_currency)
+        self.assertAlmostEqual(line.price_subtotal_currency, 60.0)
+        self.assertAlmostEqual(line.currency_rate, 100.0 / 60.0, places=6)
+        line.write({"price_total_currency": 50.0})
+        self.assertFalse(line.manually_price_subtotal_currency)
+        self.assertAlmostEqual(line.price_subtotal_currency, 50.0)
+
+        zero_total = self._create_invoice()
+        zero_total.invoice_line_ids.write({"price_total_currency": 0.0})
+        self.assertFalse(zero_total.invoice_line_ids.manually_price_subtotal_currency)
+
+        zero_subtotal = self._create_invoice()
+        zero_subtotal.invoice_line_ids.write({"price_subtotal_currency": 0.0})
+        self.assertFalse(
+            zero_subtotal.invoice_line_ids.manually_price_subtotal_currency
+        )
+
+        reset = self._create_invoice()
+        reset.invoice_line_ids.with_context(
+            account_currency_resetting_company_amounts=True
+        ).write(
+            {
+                "price_subtotal_currency": 10.0,
+                "price_total_currency": 12.0,
+            }
+        )
+
+    def test_company_unit_price_inverse_edges(self):
+        bill = self._create_invoice(move_type="in_invoice")
+        line = bill.invoice_line_ids
+        line.write({"price_unit_company_currency": 50.0})
+        self.assertFalse(line.manually_price_unit_company_currency)
+        line.price_unit_company_currency = 50.0
+        line._onchange_price_unit_company_currency()
+        self.assertFalse(line.manually_price_unit_company_currency)
+        line.write({"price_unit_company_currency": 60.0})
+        self.assertTrue(line.manually_price_unit_company_currency)
+        line.price_unit_company_currency = 0.0
+        line._onchange_price_unit_company_currency()
+        self.assertTrue(line.manually_price_unit_company_currency)
+        self.assertAlmostEqual(line.price_subtotal_currency, 0.0)
+        line.write({"price_unit_company_currency": 0.0})
+        self.assertAlmostEqual(line.price_subtotal_currency, 0.0)
+
+        zero_bill = self._create_invoice(move_type="in_invoice")
+        zero_line = zero_bill.invoice_line_ids
+        zero_line.write({"price_unit": 0.0})
+        zero_line.write({"price_unit_company_currency": 0.0})
+        self.assertFalse(zero_line.manually_price_unit_company_currency)
+
+    def test_move_currency_rate_helpers(self):
+        invoice = self._create_invoice()
+        invoice.action_post()
+        invoice._check_invoice_currency_rate()
+        invoice._account_currency_apply_inverse_rate()
+        company_invoice = self._create_company_invoice()
+        company_invoice._account_currency_apply_inverse_rate()
+        empty_move = self.env["account.move"].new({})
+        empty_move._compute_inverse_currency_rate()
+        self.assertAlmostEqual(
+            invoice._account_currency_company_price_unit_from_foreign_unit(
+                10.0, rate=0.0
+            ),
+            0.0,
+        )
+        self.assertTrue(invoice._account_currency_reapply_rate_from_prices())
+        self.assertFalse(company_invoice._account_currency_reapply_rate_from_prices())
+
+    def test_refund_company_amount_helpers(self):
+        invoice, refund = self._create_refunded_taxed_invoice()
+        origin = invoice.invoice_line_ids.filtered(
+            lambda line: line.display_type == "product"
+        )
+        credit = refund.invoice_line_ids.filtered(
+            lambda line: line.display_type == "product"
+        )
+        self.assertAlmostEqual(
+            refund._refund_to_company_abs_amount(),
+            abs(refund.amount_total_signed),
+            places=2,
+        )
+        self.assertAlmostEqual(
+            refund._refund_to_company_abs_untaxed_amount(),
+            abs(refund.amount_untaxed_signed),
+            places=2,
+        )
+        self.assertAlmostEqual(
+            refund._refund_document_base_amount(credit),
+            3.0 * 40.0 * 0.92,
+            places=2,
+        )
+        self.assertAlmostEqual(
+            refund._refund_company_subtotal_unrounded_from_origin_line(origin),
+            origin.currency_id._convert(
+                origin.price_unit * 3.0 * 0.92,
+                origin.company_currency_id,
+                origin.company_id,
+                invoice.invoice_date,
+                round=False,
+            ),
+            places=2,
+        )
+        expected_unit = abs(origin.balance) / 3.0 / 0.92
+        self.assertAlmostEqual(
+            refund._refund_company_price_unit_from_origin_line(origin),
+            expected_unit,
+            places=2,
+        )
+        self.assertAlmostEqual(
+            refund._refund_company_subtotal_from_origin_line(origin),
+            abs(origin.balance),
+            places=2,
+        )
+        self.assertAlmostEqual(
+            refund._refund_company_price_unit_from_refund_line(origin, credit),
+            expected_unit,
+            places=2,
+        )
+
+    def test_refund_company_currency_helpers(self):
+        invoice = self._create_company_invoice(price_unit=50.0, quantity=2.0)
+        invoice.action_post()
+        refund = invoice._reverse_moves(
+            default_values_list=[{"invoice_date": fields.Date.to_date("2024-01-10")}]
+        )
+        origin = invoice.invoice_line_ids
+        self.assertAlmostEqual(
+            refund._refund_company_subtotal_unrounded_from_origin_line(origin), 100.0
+        )
+        self.assertAlmostEqual(
+            refund._refund_company_price_unit_from_origin_line(origin), 50.0
+        )
+        self.assertAlmostEqual(
+            refund._refund_company_subtotal_from_origin_line(origin), 100.0
+        )
+
+    def test_refund_zero_origin_company_amount(self):
+        invoice = self._create_zero_invoice()
+        invoice.action_post()
+        refund = invoice._reverse_moves(
+            default_values_list=[{"invoice_date": fields.Date.to_date("2024-01-10")}]
+        )
+        self.assertAlmostEqual(refund._refund_to_company_abs_amount(), 0.0)
+
+    def test_refund_company_amount_fallbacks(self):
+        entry = self.env["account.move"].create(
+            {
+                "move_type": "entry",
+                "line_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "name": "Payable",
+                            "account_id": self.partner_a.property_account_payable_id.id,
+                            "partner_id": self.partner_a.id,
+                            "credit": 10.0,
+                            "display_type": "payment_term",
+                        },
+                    ),
+                    (
+                        0,
+                        0,
+                        {
+                            "name": "Expense",
+                            "account_id": self.company_data[
+                                "default_account_expense"
+                            ].id,
+                            "debit": 10.0,
+                            "display_type": "payment_term",
+                        },
+                    ),
+                ],
+            }
+        )
+        self.assertAlmostEqual(entry._refund_to_company_abs_amount(), 10.0)
+        empty_move = self.env["account.move"].new({})
+        self.assertAlmostEqual(empty_move._refund_to_company_abs_amount(), 0.0)
+        self.assertAlmostEqual(empty_move._refund_to_company_abs_untaxed_amount(), 0.0)
+
+    def test_refund_find_origin_product_line_candidates(self):
+        invoice = self.env["account.move"].create(
+            {
+                "move_type": "out_invoice",
+                "partner_id": self.partner_a.id,
+                "invoice_date": "2024-01-10",
+                "currency_id": self.foreign_currency.id,
+                "invoice_line_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "name": "Same A",
+                            "quantity": 1.0,
+                            "price_unit": 10.0,
+                            "sequence": 10,
+                            "tax_ids": [(6, 0, [])],
+                        },
+                    ),
+                    (
+                        0,
+                        0,
+                        {
+                            "name": "Same B",
+                            "quantity": 1.0,
+                            "price_unit": 10.0,
+                            "sequence": 20,
+                            "tax_ids": [(6, 0, [])],
+                        },
+                    ),
+                ],
+            }
+        )
+        invoice.action_post()
+        refund = invoice._reverse_moves(
+            default_values_list=[{"invoice_date": fields.Date.to_date("2024-01-10")}]
+        )
+        origin_lines = invoice.invoice_line_ids.filtered(
+            lambda line: line.display_type == "product"
+        )
+        credit_lines = refund.invoice_line_ids.filtered(
+            lambda line: line.display_type == "product"
+        )
+        self.assertFalse(invoice._refund_find_origin_product_line(origin_lines[0]))
+        match = refund._refund_find_origin_product_line(credit_lines[0])
+        self.assertEqual(match.name, credit_lines[0].name)
+        credit_lines[0].write({"name": "Other", "sequence": 20})
+        match = refund._refund_find_origin_product_line(credit_lines[0])
+        self.assertEqual(match.name, "Same B")
+        credit_lines[1].write({"quantity": 2.0, "name": "Other 2"})
+        match = refund._refund_find_origin_product_line(credit_lines[1])
+        self.assertTrue(match)
+        credit_lines[1].write({"price_unit": 999.0})
+        self.assertFalse(refund._refund_find_origin_product_line(credit_lines[1]))
+
+    def test_refund_company_unit_from_line_edges(self):
+        invoice, refund = self._create_refunded_taxed_invoice()
+        origin = invoice.invoice_line_ids.filtered(
+            lambda line: line.display_type == "product"
+        )
+        credit = refund.invoice_line_ids.filtered(
+            lambda line: line.display_type == "product"
+        )
+        company_invoice = self._create_company_invoice(price_unit=50.0)
+        company_line = company_invoice.invoice_line_ids
+        origin_pu = refund._refund_company_price_unit_from_origin_line(origin)
+        self.assertAlmostEqual(
+            refund._refund_company_price_unit_from_refund_line(origin, company_line),
+            origin_pu,
+            places=2,
+        )
+        zero_invoice = self._create_company_invoice(price_unit=0.0)
+        zero_line = zero_invoice.invoice_line_ids
+        self.assertAlmostEqual(
+            refund._refund_company_price_unit_from_refund_line(zero_line, zero_line),
+            0.0,
+        )
+        credit.write({"price_unit": 20.0})
+        self.assertAlmostEqual(
+            refund._refund_company_price_unit_from_refund_line(origin, credit),
+            origin_pu * 20.0 / 40.0,
+            places=2,
+        )
+
+    def test_apply_rounded_foreign_price_unit_guards(self):
+        invoice = self._create_invoice()
+        line = invoice.invoice_line_ids
+        invoice.with_context(
+            account_currency_unrounded_tax_base=True
+        )._account_currency_apply_rounded_foreign_price_unit(line, {})
+        entry = self.env["account.move"].new({"move_type": "entry"})
+        entry._account_currency_apply_rounded_foreign_price_unit(line, {})
+        company_invoice = self._create_company_invoice()
+        company_invoice._account_currency_apply_rounded_foreign_price_unit(
+            company_invoice.invoice_line_ids, {}
+        )
+        section = self.env["account.move.line"].new({"display_type": "line_section"})
+        invoice._account_currency_apply_rounded_foreign_price_unit(section, {})
+
+    def test_fixed_tax_company_total_from_foreign_total(self):
+        country = self.env.company.account_fiscal_country_id
+        tax_group = self.env["account.tax.group"].create(
+            {
+                "name": "Fixed Tax Group",
+                "company_id": self.env.company.id,
+                "country_id": country.id,
+            }
+        )
+        tax = self.env["account.tax"].create(
+            {
+                "name": "Fixed 5",
+                "amount_type": "fixed",
+                "amount": 5.0,
+                "type_tax_use": "sale",
+                "tax_group_id": tax_group.id,
+                "country_id": country.id,
+            }
+        )
+        invoice = self.env["account.move"].create(
+            {
+                "move_type": "out_invoice",
+                "partner_id": self.partner_a.id,
+                "invoice_date": "2024-01-10",
+                "currency_id": self.foreign_currency.id,
+                "invoice_line_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "name": "Fixed tax line",
+                            "quantity": 1.0,
+                            "price_unit": 100.0,
+                            "tax_ids": [(6, 0, tax.ids)],
+                        },
+                    )
+                ],
+            }
+        )
+        line = invoice.invoice_line_ids
+        self.assertAlmostEqual(line.price_subtotal_currency, 50.0)
+        self.assertAlmostEqual(line.price_total_currency, 52.5, places=2)
+
+    def test_included_tax_zero_base_total(self):
+        tax = self._included_percent_tax(16)
+        invoice = self._create_taxed_move(
+            self.foreign_currency, tax, price_unit=116.0, quantity=0.0
+        )
+        line = invoice.invoice_line_ids
+        self.assertAlmostEqual(line.price_subtotal_currency, 0.0)
+        self.assertAlmostEqual(
+            line._account_currency_company_total_for_included_taxes(10.0), 10.0
+        )
+
+    def test_included_tax_round_per_line(self):
+        self.env.company.tax_calculation_rounding_method = "round_per_line"
+        tax = self._included_percent_tax(16)
+        foreign = self._create_taxed_move(self.foreign_currency, tax, price_unit=116.0)
+        line = foreign.invoice_line_ids
+        self.assertAlmostEqual(line.price_subtotal_currency, 50.0)
+        self.assertAlmostEqual(line.price_total_currency, 58.0)
+
+    def test_refund_draft_company_subtotal_edges(self):
+        _invoice, refund = self._create_refunded_taxed_invoice()
+        credit = refund.invoice_line_ids.filtered(
+            lambda line: line.display_type == "product"
+        )
+        credit.write({"price_unit": 999.0})
+        self.assertIsNone(credit._refund_draft_company_subtotal())
+
+        zero_invoice = self._create_zero_invoice()
+        zero_invoice.action_post()
+        zero_refund = zero_invoice._reverse_moves(
+            default_values_list=[{"invoice_date": fields.Date.to_date("2024-01-10")}]
+        )
+        zero_credit = zero_refund.invoice_line_ids.filtered(
+            lambda line: line.display_type == "product"
+        )
+        self.assertEqual(zero_credit._refund_draft_company_subtotal(), 0.0)
+
+        zero_qty_invoice = self._create_zero_invoice(quantity=0.0, price_unit=10.0)
+        zero_qty_invoice.action_post()
+        zero_qty_refund = zero_qty_invoice._reverse_moves(
+            default_values_list=[{"invoice_date": fields.Date.to_date("2024-01-10")}]
+        )
+        zero_qty_credit = zero_qty_refund.invoice_line_ids.filtered(
+            lambda line: line.display_type == "product"
+        )
+        self.assertEqual(zero_qty_credit._refund_draft_company_subtotal(), 0.0)
+
+    def test_company_amount_onchange_guards(self):
+        tax = self._sale_percent_tax(16)
+        invoice = self._create_taxed_move(self.foreign_currency, tax, price_unit=116.0)
+        tax_line = invoice.line_ids.filtered("tax_line_id")
+        tax_line._onchange_price_subtotal_currency()
+        tax_line._onchange_price_total_currency()
+
+        zero_invoice = self._create_company_invoice(price_unit=0.0)
+        with Form(zero_invoice) as move_form:
+            with move_form.invoice_line_ids.edit(0) as line_form:
+                line_form.price_total_currency = 5.0
+
+        entry = self.env["account.move"].new({"move_type": "entry"})
+        entry_line = self.env["account.move.line"].new({"move_id": entry.id})
+        self.assertFalse(entry_line._account_currency_has_rate_difference())
+        self.assertFalse(
+            self.env["account.move.line"]
+            .new({})
+            ._account_currency_stale_company_total()
+        )
