@@ -99,7 +99,10 @@
                 <field name="warning_rate_difference" column_invisible="1" />
                 <field name="has_rate_difference" column_invisible="1" />
                 <field name="manually_price_subtotal_currency" column_invisible="1" />
-                <field name="manually_price_unit_company_currency" column_invisible="1" />
+                <field
+                    name="manually_price_unit_company_currency"
+                    column_invisible="1"
+                />
                 <button
                     name="reset_price_subtotal_currency"
                     string="Reset"

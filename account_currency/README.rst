@@ -1,3 +1,7 @@
+.. image:: https://odoo-community.org/readme-banner-image
+   :target: https://odoo-community.org/get-involved?utm_source=readme
+   :alt: Odoo Community Association
+
 ================
 Account Currency
 ================
@@ -13,17 +17,17 @@ Account Currency
 .. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
-.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
-.. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fl10n--venezuela-lightgray.png?logo=github
-    :target: https://github.com/OCA/l10n-venezuela/tree/18.0/account_currency
-    :alt: OCA/l10n-venezuela
+.. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fcurrency-lightgray.png?logo=github
+    :target: https://github.com/OCA/currency/tree/19.0/account_currency
+    :alt: OCA/currency
 .. |badge4| image:: https://img.shields.io/badge/weblate-Translate%20me-F47D42.png
-    :target: https://translation.odoo-community.org/projects/l10n-venezuela-18-0/l10n-venezuela-18-0-account_currency
+    :target: https://translation.odoo-community.org/projects/currency-19-0/currency-19-0-account_currency
     :alt: Translate me on Weblate
 .. |badge5| image:: https://img.shields.io/badge/runboat-Try%20me-875A7B.png
-    :target: https://runboat.odoo-community.org/builds?repo=OCA/l10n-venezuela&target_branch=18.0
+    :target: https://runboat.odoo-community.org/builds?repo=OCA/currency&target_branch=19.0
     :alt: Try me on Runboat
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
@@ -39,9 +43,9 @@ is issued in another currency:
   *Total in Company Currency* on every invoice line. The unit price is
   before discount. Subtotal and total are editable in draft: they keep
   the foreign amounts and adjust the line exchange rate so the company
-  balance matches. In vendor bills and refunds, the unit price in company
-  currency is also editable in draft; it adjusts the line rate and keeps
-  the foreign price.
+  balance matches. In vendor bills and refunds, the unit price in
+  company currency is also editable in draft; it adjusts the line rate
+  and keeps the foreign price.
 - Invoice totals widget with an extra column in the company currency.
 - With ``account_currency_sale`` / ``account_currency_purchase``, sale
   and purchase TaxTotals company amounts use the same per-line rounding
@@ -57,16 +61,16 @@ is issued in another currency:
 Use Cases / Context
 ===================
 
-Invoices are often issued in a foreign currency, but the company amounts must
-also be shown in the company currency, with the exchange rate used. These
-features used to live inside a localization module, and the manual subtotal in
-company currency lived in ``currency_account``. They are now a separate module
-so that the amounts and rates are computed in one place, while localizations
-keep the fiscal rules of the documents.
+Invoices are often issued in a foreign currency, but the company amounts
+must also be shown in the company currency, with the exchange rate used.
+These features used to live inside a localization module, and the manual
+subtotal in company currency lived in ``currency_account``. They are now
+a separate module so that the amounts and rates are computed in one
+place, while localizations keep the fiscal rules of the documents.
 
-Databases that already had ``currency_account`` keep their stored values: when
-this module is installed, it takes ownership of the existing fields and views
-instead of creating new ones.
+Databases that already had ``currency_account`` keep their stored
+values: when this module is installed, it takes ownership of the
+existing fields and views instead of creating new ones.
 
 Usage
 =====
@@ -77,9 +81,9 @@ Usage
    rate and the inverse rate are editable; writing one updates the
    other. Localizations can keep them locked for customer invoices.
 3. The *Unit Price in Company Currency* column shows the unit price of
-   each line in the company currency, before discount. In vendor bills and
-   refunds in draft it is editable: typing a company unit price adjusts the
-   line rate and keeps the foreign price.
+   each line in the company currency, before discount. In vendor bills
+   and refunds in draft it is editable: typing a company unit price
+   adjusts the line rate and keeps the foreign price.
 4. *Subtotal in Company Currency* and *Total in Company Currency* show
    the line amounts at the invoice exchange rate. In draft they are
    editable: changing either one keeps the foreign amounts and adjusts
@@ -97,10 +101,10 @@ its chatter.
 Bug Tracker
 ===========
 
-Bugs are tracked on `GitHub Issues <https://github.com/OCA/l10n-venezuela/issues>`_.
+Bugs are tracked on `GitHub Issues <https://github.com/OCA/currency/issues>`_.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-`feedback <https://github.com/OCA/l10n-venezuela/issues/new?body=module:%20account_currency%0Aversion:%2018.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
+`feedback <https://github.com/OCA/currency/issues/new?body=module:%20account_currency%0Aversion:%2019.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
 
 Do not contact contributors directly about support or help with technical issues.
 
@@ -138,6 +142,6 @@ Current `maintainer <https://odoo-community.org/page/maintainer-role>`__:
 
 |maintainer-andyengit| 
 
-This module is part of the `OCA/l10n-venezuela <https://github.com/OCA/l10n-venezuela/tree/18.0/account_currency>`_ project on GitHub.
+This module is part of the `OCA/currency <https://github.com/OCA/currency/tree/19.0/account_currency>`_ project on GitHub.
 
 You are welcome to contribute. To learn how please visit https://odoo-community.org/page/Contribute.

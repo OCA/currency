@@ -11,9 +11,7 @@ class TestPurchaseTaxTotalsCompany(AccountTestInvoicingCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env.user.group_ids = [
-            (4, cls.env.ref("purchase.group_purchase_user").id)
-        ]
+        cls.env.user.group_ids = [(4, cls.env.ref("purchase.group_purchase_user").id)]
         cls.env.company.write(
             {
                 "account_fiscal_country_id": cls.env.ref("base.ve").id,

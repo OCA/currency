@@ -2,10 +2,9 @@
 {
     "name": "Account Currency - Purchase",
     "summary": (
-        "Align purchase order TaxTotals company amounts with invoice per-line "
-        "rounding"
+        "Align purchase order TaxTotals company amounts with invoice per-line rounding"
     ),
-    "website": "https://github.com/poweredbyandy/currency",
+    "website": "https://github.com/OCA/currency",
     "version": "19.0.1.0.0",
     "author": "andyengit, Odoo Community Association (OCA)",
     "maintainers": ["andyengit"],

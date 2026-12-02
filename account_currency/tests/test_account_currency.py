@@ -338,7 +338,7 @@ class TestAccountCurrency(AccountTestInvoicingCommon):
         self.assertAlmostEqual(refund.invoice_currency_rate, 2.0)
 
     def test_partial_refund_quantity_scales_company_amount(self):
-        """Lowering the credited quantity must scale company amounts and must not go red.
+        """Lowering the credited quantity must scale company amounts and not go red.
 
         The form save resends the previous company total. That leftover is not
         a manual rate.
@@ -506,7 +506,7 @@ class TestAccountCurrency(AccountTestInvoicingCommon):
         )
 
     def _company_base_from_foreign_unit(self, price_unit, quantity=1.0, discount=0.0):
-        """Expected company-currency base under pu_bs = round(pu_foreign / rate, Product Price)."""
+        """Expected company-currency base under the rounded foreign unit price."""
         prec = self.env["decimal.precision"].precision_get("Product Price")
         company_pu = float_round(price_unit / BCV_LIKE_RATE, precision_digits=prec)
         return self.env.company.currency_id.round(
@@ -700,7 +700,7 @@ class TestAccountCurrency(AccountTestInvoicingCommon):
         )
 
     def test_multi_product_mixed_tax_rates_fractional_units(self):
-        """Lines with 16%, 8% and exempt keep per-line company-currency base and tax buckets."""
+        """Lines with 16%, 8% and exempt keep per-line company base and taxes."""
         currency = self._bcv_like_currency()
         tax16 = self._sale_percent_tax(16)
         tax8 = self._sale_percent_tax(8)
@@ -850,7 +850,7 @@ class TestAccountCurrency(AccountTestInvoicingCommon):
         return invoice, foreign_tax, company
 
     def test_rate_change_fractional_unit_keeps_tax_percent_of_company_base(self):
-        """Extra price decimals: company-currency IVA stays 16% of the company-currency base after a rate write.
+        """Extra price decimals: company IVA stays 16% of the base after a rate write.
 
         ``round(usd_tax / rate)`` is a different amount. Posted invoices are
         left untouched; only a later rate write on a draft takes this path.
@@ -933,7 +933,9 @@ class TestAccountCurrency(AccountTestInvoicingCommon):
         included tax, is the expected base, tax and total.
         """
         line = foreign.invoice_line_ids
-        company_pu = foreign._account_currency_company_price_unit_from_foreign_unit(price_unit)
+        company_pu = foreign._account_currency_company_price_unit_from_foreign_unit(
+            price_unit
+        )
         native = self._create_taxed_move(
             self.env.company.currency_id,
             line.tax_ids,
@@ -946,7 +948,10 @@ class TestAccountCurrency(AccountTestInvoicingCommon):
         native_line = native.invoice_line_ids
         company = self.env.company.currency_id
         pairs = {
-            "subtotal_currency": (line.price_subtotal_currency, native_line.price_subtotal),
+            "subtotal_currency": (
+                line.price_subtotal_currency,
+                native_line.price_subtotal,
+            ),
             "total_currency": (line.price_total_currency, native_line.price_total),
             "balance": (abs(line.balance), abs(native_line.balance)),
             "untaxed_signed": (
@@ -969,18 +974,12 @@ class TestAccountCurrency(AccountTestInvoicingCommon):
         }
         self.assertFalse(
             mismatches,
-            "Included tax diverges from a company-currency invoice at unit %s. "
-            "Foreign price_subtotal=%s price_total=%s unit_company=%s. "
-            "Native price_subtotal=%s price_total=%s. Mismatches=%s"
-            % (
-                company_pu,
-                line.price_subtotal,
-                line.price_total,
-                line.price_unit_company_currency,
-                native_line.price_subtotal,
-                native_line.price_total,
-                mismatches,
-            ),
+            f"Included tax diverges from a company-currency invoice at unit "
+            f"{company_pu}. Foreign price_subtotal={line.price_subtotal} "
+            f"price_total={line.price_total} "
+            f"unit_company={line.price_unit_company_currency}. "
+            f"Native price_subtotal={native_line.price_subtotal} "
+            f"price_total={native_line.price_total}. Mismatches={mismatches}",
         )
         self.assertAlmostEqual(line.price_unit_company_currency, company_pu)
         return native
@@ -988,9 +987,7 @@ class TestAccountCurrency(AccountTestInvoicingCommon):
     def test_included_tax_matches_native_company_invoice(self):
         """116 with 16% included at rate 2 is a company unit of 58, base 50."""
         tax = self._included_percent_tax(16)
-        foreign = self._create_taxed_move(
-            self.foreign_currency, tax, price_unit=116.0
-        )
+        foreign = self._create_taxed_move(self.foreign_currency, tax, price_unit=116.0)
         line = foreign.invoice_line_ids
         self.assertAlmostEqual(foreign.invoice_currency_rate, 2.0)
         self.assertAlmostEqual(line.price_total, 116.0)
@@ -1002,9 +999,7 @@ class TestAccountCurrency(AccountTestInvoicingCommon):
     def test_included_tax_rounding_keeps_paid_company_total(self):
         """7.00 with 16% included stays 7.00. base * 16% would book 6.99."""
         tax = self._included_percent_tax(16)
-        foreign = self._create_taxed_move(
-            self.foreign_currency, tax, price_unit=14.0
-        )
+        foreign = self._create_taxed_move(self.foreign_currency, tax, price_unit=14.0)
         self._assert_included_matches_native_company_invoice(foreign, 14.0)
         line = foreign.invoice_line_ids
         self.assertAlmostEqual(line.price_subtotal_currency, 6.03, places=2)
@@ -1080,9 +1075,7 @@ class TestAccountCurrency(AccountTestInvoicingCommon):
     def test_included_tax_manual_company_total_extracts_base(self):
         """Typing the company total of an included tax stores the company base."""
         tax = self._included_percent_tax(16)
-        foreign = self._create_taxed_move(
-            self.foreign_currency, tax, price_unit=116.0
-        )
+        foreign = self._create_taxed_move(self.foreign_currency, tax, price_unit=116.0)
         with Form(foreign) as move_form:
             with move_form.invoice_line_ids.edit(0) as line_form:
                 line_form.price_total_currency = 46.4

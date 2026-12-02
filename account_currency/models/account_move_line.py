@@ -97,7 +97,9 @@ class AccountMoveLine(models.Model):
                     abs(line.balance)
                 )
                 continue
-            line.price_subtotal_currency = line._account_currency_company_currency_subtotal()
+            line.price_subtotal_currency = (
+                line._account_currency_company_currency_subtotal()
+            )
 
     @api.depends(
         "price_total",
@@ -160,12 +162,16 @@ class AccountMoveLine(models.Model):
                 )
                 continue
             if line._account_currency_stale_company_total():
-                reset = line.with_context(account_currency_resetting_company_amounts=True)
+                reset = line.with_context(
+                    account_currency_resetting_company_amounts=True
+                )
                 reset.manually_price_subtotal_currency = False
                 reset.price_subtotal_currency = (
                     reset._account_currency_automatic_company_subtotal()
                 )
-                reset.price_total_currency = reset._account_currency_automatic_company_total()
+                reset.price_total_currency = (
+                    reset._account_currency_automatic_company_total()
+                )
                 continue
             if not line.price_total:
                 continue
@@ -210,7 +216,9 @@ class AccountMoveLine(models.Model):
                 move
                 and move.is_invoice(include_receipts=True)
                 and rate
-                and hasattr(move, "_account_currency_company_price_unit_from_foreign_unit")
+                and hasattr(
+                    move, "_account_currency_company_price_unit_from_foreign_unit"
+                )
             ):
                 line.price_unit_company_currency = (
                     move._account_currency_company_price_unit_from_foreign_unit(
@@ -384,7 +392,9 @@ class AccountMoveLine(models.Model):
         ):
             line.manually_price_unit_company_currency = False
             line.manually_price_subtotal_currency = False
-            line.price_subtotal_currency = line._account_currency_automatic_company_subtotal()
+            line.price_subtotal_currency = (
+                line._account_currency_automatic_company_subtotal()
+            )
             line.price_total_currency = line._account_currency_automatic_company_total()
 
     @api.onchange("price_subtotal_currency")
@@ -456,9 +466,7 @@ class AccountMoveLine(models.Model):
                             if key not in company_amount_keys
                         }
                         clean["manually_price_subtotal_currency"] = False
-                        return automatic.write(clean) and (self - automatic).write(
-                            vals
-                        )
+                        return automatic.write(clean) and (self - automatic).write(vals)
                     for key in company_amount_keys:
                         vals.pop(key, None)
                     vals["manually_price_subtotal_currency"] = False
@@ -487,7 +495,9 @@ class AccountMoveLine(models.Model):
         self.manually_price_unit_company_currency = False
         self.manually_price_subtotal_currency = False
         for line in self:
-            line.price_subtotal_currency = line._account_currency_automatic_company_subtotal()
+            line.price_subtotal_currency = (
+                line._account_currency_automatic_company_subtotal()
+            )
             line.price_total_currency = line._account_currency_automatic_company_total()
 
     def _account_currency_has_rate_difference(self):
@@ -528,9 +538,7 @@ class AccountMoveLine(models.Model):
         if not origin:
             return None
         if hasattr(move, "_refund_line_target_company_subtotal"):
-            return abs(
-                move._refund_line_target_company_subtotal(origin, self)
-            )
+            return abs(move._refund_line_target_company_subtotal(origin, self))
         company = self.company_currency_id
         origin_subtotal = abs(origin.balance or 0.0)
         if company.is_zero(origin_subtotal):
@@ -631,7 +639,9 @@ class AccountMoveLine(models.Model):
             return 0.0
         return self.company_currency_id.round(foreign_total / rate)
 
-    def _account_currency_company_currency_total_from_company_base(self, subtotal_company):
+    def _account_currency_company_currency_total_from_company_base(
+        self, subtotal_company
+    ):
         self.ensure_one()
         company_currency = self.company_currency_id
         if self.currency_id == company_currency:
@@ -640,7 +650,9 @@ class AccountMoveLine(models.Model):
         if not taxes:
             return company_currency.round(subtotal_company)
         if any(tax.price_include for tax in taxes):
-            return self._account_currency_company_total_for_included_taxes(subtotal_company)
+            return self._account_currency_company_total_for_included_taxes(
+                subtotal_company
+            )
         if any(tax.amount_type != "percent" for tax in taxes):
             return self._account_currency_company_currency_total_from_foreign_total()
         total = subtotal_company

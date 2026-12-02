@@ -206,7 +206,9 @@ class AccountMove(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         vals_list = [
-            self._account_currency_drop_invalid_invoice_currency_rate_from_vals(dict(vals))
+            self._account_currency_drop_invalid_invoice_currency_rate_from_vals(
+                dict(vals)
+            )
             for vals in vals_list
         ]
         records = super().create(vals_list)
@@ -494,8 +496,11 @@ class AccountMove(models.Model):
             return origin_pu
         return origin_pu * (credit_line.price_unit / origin_line.price_unit)
 
-    def _account_currency_company_price_unit_from_foreign_unit(self, price_unit, rate=None):
-        """Round foreign unit price to company currency like a company-currency document.
+    def _account_currency_company_price_unit_from_foreign_unit(
+        self, price_unit, rate=None
+    ):
+        """Round foreign unit price to company currency like a company-currency
+        document.
 
         ``pu_bs = round(pu_usd / invoice_currency_rate, Product Price)`` so the
         same list-price unit converted at the invoice rate matches a VES invoice.
@@ -512,7 +517,7 @@ class AccountMove(models.Model):
     def _account_currency_company_line_subtotal_from_foreign_unit(
         self, price_unit, quantity, discount=0.0, rate=None, taxes=None
     ):
-        """Company subtotal from rounded company unit price (native company-currency math)."""
+        """Company subtotal from rounded company unit price."""
         return self._account_currency_company_included_line_amounts(
             price_unit,
             quantity,
@@ -601,10 +606,10 @@ class AccountMove(models.Model):
                 and product_line.price_unit_company_currency
             ):
                 company_pu = product_line.price_unit_company_currency
-            elif self.move_type in ("out_refund", "in_refund") and self.reversed_entry_id:
-                origin_line = self._refund_find_origin_product_line(
-                    product_line
-                )
+            elif (
+                self.move_type in ("out_refund", "in_refund") and self.reversed_entry_id
+            ):
+                origin_line = self._refund_find_origin_product_line(product_line)
                 if origin_line:
                     company_pu = self._refund_company_price_unit_from_refund_line(
                         origin_line, product_line
@@ -619,13 +624,17 @@ class AccountMove(models.Model):
                         company_total = self.company_currency_id.round(origin_subtotal)
                     base_line["account_currency_company_total_excluded"] = company_total
             if company_pu is None:
-                company_pu = self._account_currency_company_price_unit_from_foreign_unit(
-                    product_line.price_unit or 0.0
+                company_pu = (
+                    self._account_currency_company_price_unit_from_foreign_unit(
+                        product_line.price_unit or 0.0
+                    )
                 )
             base_line["account_currency_company_price_unit"] = company_pu
         return base_line
 
-    def _account_currency_apply_rounded_foreign_price_unit(self, product_line, base_line):
+    def _account_currency_apply_rounded_foreign_price_unit(
+        self, product_line, base_line
+    ):
         """Keep foreign (USD) subtotal currency-rounded for document amounts.
 
         Company amounts use ``account_currency_company_price_unit`` instead of

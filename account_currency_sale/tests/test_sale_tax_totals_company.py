@@ -14,9 +14,7 @@ class TestSaleTaxTotalsCompany(AccountTestInvoicingCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env.user.group_ids = [
-            (4, cls.env.ref("sales_team.group_sale_salesman").id)
-        ]
+        cls.env.user.group_ids = [(4, cls.env.ref("sales_team.group_sale_salesman").id)]
         cls.env.company.write(
             {
                 "account_fiscal_country_id": cls.env.ref("base.ve").id,
@@ -85,7 +83,9 @@ class TestSaleTaxTotalsCompany(AccountTestInvoicingCommon):
             }
         )
         total = 0.0
-        for line in order.order_line.filtered(lambda order_line: not order_line.display_type):
+        for line in order.order_line.filtered(
+            lambda order_line: not order_line.display_type
+        ):
             total = company.round(
                 total
                 + stub._account_currency_company_line_subtotal_from_foreign_unit(
@@ -188,7 +188,7 @@ class TestSaleTaxTotalsCompany(AccountTestInvoicingCommon):
         )
 
     def test_sale_tax_totals_ferreagro_like_fractional_prices(self):
-        """Regression S11562: subtotal/rate must not drive the SO company-currency footer."""
+        """Regression S11562: subtotal/rate must not drive the SO company footer."""
         tax_0 = self._sale_tax_0()
         tax_16 = self._sale_tax_16()
         ves = self.setup_other_currency(
@@ -205,7 +205,11 @@ class TestSaleTaxTotalsCompany(AccountTestInvoicingCommon):
         )
         products = [
             self.env["product.product"].create(
-                {"name": "BUS9115", "list_price": 0.83, "taxes_id": [(6, 0, tax_16.ids)]}
+                {
+                    "name": "BUS9115",
+                    "list_price": 0.83,
+                    "taxes_id": [(6, 0, tax_16.ids)],
+                }
             ),
             self.env["product.product"].create(
                 {

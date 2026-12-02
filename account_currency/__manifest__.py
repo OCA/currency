@@ -2,7 +2,7 @@
 {
     "name": "Account Currency",
     "summary": "Company currency amounts and exchange rates on invoices",
-    "website": "https://github.com/poweredbyandy/currency",
+    "website": "https://github.com/OCA/currency",
     "version": "19.0.1.1.0",
     "author": "Anderson Armeya, Odoo Community Association (OCA)",
     "maintainers": ["andyengit"],

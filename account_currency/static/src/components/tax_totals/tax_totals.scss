@@ -25,7 +25,9 @@
 }
 
 .o_form_view .oe_subtotal_footer:has(.o_account_currency_tax_totals) .o_field_widget,
-.o_form_view .oe_subtotal_footer:has(.o_account_currency_tax_totals_responsive) .o_field_widget {
+.o_form_view
+    .oe_subtotal_footer:has(.o_account_currency_tax_totals_responsive)
+    .o_field_widget {
     display: flex;
     justify-content: flex-end;
     margin-left: auto;
@@ -69,7 +71,9 @@
 }
 
 @include media-breakpoint-down(md) {
-    .o_form_view .o_group.row:has(.o_account_currency_tax_totals_responsive) > :has(.o_account_currency_tax_totals_responsive),
+    .o_form_view
+        .o_group.row:has(.o_account_currency_tax_totals_responsive)
+        > :has(.o_account_currency_tax_totals_responsive),
     .o_form_view .oe_subtotal_footer:has(.o_account_currency_tax_totals_responsive) {
         max-width: 100%;
         width: 100%;

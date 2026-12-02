@@ -24,20 +24,30 @@
             >
                 <t t-foreach="totals.subtotals" t-as="subtotal" t-key="subtotal_index">
                     <div class="o_account_currency_tax_totals_line">
-                        <span class="o_form_label" t-out="responsiveLabel(subtotal.name, false)"/>
+                        <span
+                            class="o_form_label"
+                            t-out="responsiveLabel(subtotal.name, false)"
+                        />
                         <span
                             class="o_list_monetary"
                             t-out="formatMonetary(subtotal.base_amount_currency)"
                         />
                     </div>
                     <div class="o_account_currency_tax_totals_line">
-                        <span class="o_form_label" t-out="responsiveLabel(subtotal.name, true)"/>
+                        <span
+                            class="o_form_label"
+                            t-out="responsiveLabel(subtotal.name, true)"
+                        />
                         <span
                             class="o_list_monetary"
                             t-out="formatMonetaryCompany(subtotal.base_amount)"
                         />
                     </div>
-                    <t t-foreach="subtotal.tax_groups" t-as="taxGroup" t-key="taxGroup_index">
+                    <t
+                        t-foreach="subtotal.tax_groups"
+                        t-as="taxGroup"
+                        t-key="taxGroup_index"
+                    >
                         <div class="o_account_currency_tax_totals_line">
                             <span
                                 class="o_form_label"
@@ -64,7 +74,7 @@
                     t-if="'cash_rounding_base_amount_currency' in totals"
                     class="o_account_currency_tax_totals_line"
                 >
-                    <span class="o_form_label" t-out="responsiveRoundingLabel(false)"/>
+                    <span class="o_form_label" t-out="responsiveRoundingLabel(false)" />
                     <span
                         class="o_list_monetary"
                         t-out="formatMonetary(totals.cash_rounding_base_amount_currency)"
@@ -74,21 +84,23 @@
                     t-if="'cash_rounding_base_amount_currency' in totals"
                     class="o_account_currency_tax_totals_line"
                 >
-                    <span class="o_form_label" t-out="responsiveRoundingLabel(true)"/>
+                    <span class="o_form_label" t-out="responsiveRoundingLabel(true)" />
                     <span
                         class="o_list_monetary"
                         t-out="formatMonetaryCompany(totals.cash_rounding_base_amount)"
                     />
                 </div>
-                <div class="o_account_currency_tax_totals_line o_account_currency_tax_totals_total">
-                    <span class="o_form_label" t-out="responsiveTotalLabel(false)"/>
+                <div
+                    class="o_account_currency_tax_totals_line o_account_currency_tax_totals_total"
+                >
+                    <span class="o_form_label" t-out="responsiveTotalLabel(false)" />
                     <span
                         class="o_list_monetary"
                         t-out="formatMonetary(totals.total_amount_currency)"
                     />
                 </div>
                 <div class="o_account_currency_tax_totals_line">
-                    <span class="o_form_label" t-out="responsiveTotalLabel(true)"/>
+                    <span class="o_form_label" t-out="responsiveTotalLabel(true)" />
                     <span
                         class="o_list_monetary"
                         t-out="formatMonetaryCompany(totals.total_amount)"
@@ -120,7 +132,10 @@
                 />
             </td>
         </xpath>
-        <xpath expr="//tr[.//span[@name='amount_total']]/td[hasclass('o_list_monetary')]" position="after">
+        <xpath
+            expr="//tr[.//span[@name='amount_total']]/td[hasclass('o_list_monetary')]"
+            position="after"
+        >
             <td
                 t-if="totals.display_in_company_currency"
                 class="o_list_monetary ps-5 o_tax_totals_company_col"

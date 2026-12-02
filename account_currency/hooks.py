@@ -104,9 +104,7 @@ def _rename_xmlids(cr, renames):
             },
         )
         if cr.rowcount:
-            _logger.info(
-                "Renamed xmlid %s to %s in %s", old_name, new_name, _MODULE
-            )
+            _logger.info("Renamed xmlid %s to %s in %s", old_name, new_name, _MODULE)
 
 
 def drop_stale_currency_account_move_form(cr):
