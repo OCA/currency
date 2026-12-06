@@ -1,0 +1,29 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_unit_price_currency
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 00:00+0000\n"
+"PO-Revision-Date: 2026-12-06 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: account_unit_price_currency
+#: model:ir.model.fields,field_description:account_unit_price_currency.field_res_currency__price_precision
+msgid "Unit Price Precision"
+msgstr "Precisión del precio unitario"
+
+#. module: account_unit_price_currency
+#: model:ir.model.fields,help:account_unit_price_currency.field_res_currency__price_precision
+msgid ""
+"Number of decimals used to round the company unit price on invoice lines. "
+"Defaults to the Product Price precision."
+msgstr "Número de decimales usados para redondear el precio unitario de la compañía en las líneas de factura. Por defecto, la precisión del precio del producto."

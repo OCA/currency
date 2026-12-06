@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_currency_form" model="ir.ui.view">
+        <field name="name">res.currency.form.price.precision</field>
+        <field name="model">res.currency</field>
+        <field name="inherit_id" ref="base.view_currency_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//group[@groups='base.group_no_one']" position="after">
+                <group>
+                    <field name="price_precision" />
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
