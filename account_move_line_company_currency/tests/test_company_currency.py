@@ -1,9 +1,14 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
+from types import SimpleNamespace
+
 from odoo import fields
 from odoo.tests import Form, tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
+from odoo.addons.account_move_line_company_currency.models.view_labels import (
+    apply_company_currency_labels,
+)
 
 # Fractional document rate used by fractional and multi-product cases.
 FRACTIONAL_RATE = 0.0011283789448551056
@@ -1666,6 +1671,9 @@ class TestCompanyCurrency(AccountTestInvoicingCommon):
         self.assertAlmostEqual(res["total_excluded"], 47.5)
         self.assertAlmostEqual(res["total_included"], 50.0)
 
+        empty = {"taxes_data": []}
+        self.assertIs(fixed._account_currency_convert_fixed_taxes(empty, 0.0), empty)
+
     def test_manual_tax_amounts_base_line(self):
         tax = self._sale_percent_tax(16)
         invoice = self._create_invoice()
@@ -1791,6 +1799,21 @@ class TestCompanyCurrency(AccountTestInvoicingCommon):
             .new({})
             ._account_currency_stale_company_total()
         )
+        self.assertEqual(
+            entry_line._account_currency_company_currency_total_at_invoice_rate(),
+            0.0,
+        )
+
+        section = self.env["account.move.line"].new({"display_type": "line_section"})
+        section._inverse_price_subtotal_currency()
+        section._inverse_price_total_currency()
+
+        zero_foreign = self._create_invoice()
+        zero_foreign.invoice_line_ids.write({"price_unit": 0.0})
+        zero_foreign.invoice_line_ids._inverse_price_unit_company_currency()
+        self.assertFalse(
+            zero_foreign.invoice_line_ids.manually_price_unit_company_currency
+        )
 
     def test_view_labels_include_company_currency_symbol(self):
         symbol = self.env.company.currency_id.symbol
@@ -1810,3 +1833,55 @@ class TestCompanyCurrency(AccountTestInvoicingCommon):
                 fields[field_name]["string"],
                 f"{base[field_name]['string']} ({symbol})",
             )
+
+        line_views = self.env["account.move.line"].get_views(
+            [(self.env.ref("account.view_move_line_tree").id, "list")]
+        )
+        self.assertIn("models", line_views)
+
+        fake_env = SimpleNamespace(
+            company=SimpleNamespace(
+                currency_id=SimpleNamespace(symbol="XYZ"),
+            )
+        )
+        no_fields = {"models": {"account.move.line": {"fields": {}}}}
+        self.assertIs(apply_company_currency_labels(fake_env, no_fields), no_fields)
+
+        no_symbol_env = SimpleNamespace(
+            company=SimpleNamespace(
+                currency_id=SimpleNamespace(symbol=""),
+            )
+        )
+        no_symbol = {
+            "models": {
+                "account.move.line": {
+                    "fields": {
+                        "price_unit_company_currency": {"string": "Price"},
+                    }
+                }
+            }
+        }
+        self.assertIs(
+            apply_company_currency_labels(no_symbol_env, no_symbol),
+            no_symbol,
+        )
+        self.assertEqual(
+            no_symbol["models"]["account.move.line"]["fields"][
+                "price_unit_company_currency"
+            ]["string"],
+            "Price",
+        )
+
+        labels = {
+            "price_unit_company_currency": {},
+            "price_subtotal_currency": {"string": "Subtotal (XYZ)"},
+            "price_total_currency": {"string": "Total"},
+        }
+        result = {"models": {"account.move.line": {"fields": labels}}}
+        apply_company_currency_labels(fake_env, result)
+        self.assertNotIn("string", labels["price_unit_company_currency"])
+        self.assertEqual(
+            labels["price_subtotal_currency"]["string"],
+            "Subtotal (XYZ)",
+        )
+        self.assertEqual(labels["price_total_currency"]["string"], "Total (XYZ)")
