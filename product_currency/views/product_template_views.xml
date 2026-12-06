@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="product_template_only_form_view" model="ir.ui.view">
+        <field name="name">product.template.form.product.currency</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view" />
+        <field name="priority">8</field>
+        <field name="arch" type="xml">
+            <field name="currency_id" position="after">
+                <field name="sale_currency_name" invisible="1" />
+                <field name="cost_currency_name" invisible="1" />
+                <field name="has_movements" invisible="1" />
+            </field>
+            <xpath
+                expr="//div[@name='list_price_uom']/span[@name='uom_span']"
+                position="before"
+            >
+                <field
+                    name="sale_price_currency_id"
+                    widget="many2one"
+                    nolabel="1"
+                    class="oe_inline o_product_currency"
+                    groups="base.group_multi_currency"
+                    domain="[('id', '!=', company_id.currency_id)]"
+                    options="{'no_create': True, 'no_open': True, 'placeholder_field': 'sale_currency_name'}"
+                />
+            </xpath>
+            <xpath
+                expr="//div[@name='standard_price_uom']/field[@name='standard_price']"
+                position="after"
+            >
+                <field
+                    name="cost_price_currency_id"
+                    widget="many2one"
+                    nolabel="1"
+                    class="oe_inline o_product_currency"
+                    groups="base.group_multi_currency"
+                    readonly="has_movements"
+                    domain="[('id', '!=', company_id.currency_id)]"
+                    options="{'no_create': True, 'no_open': True, 'placeholder_field': 'cost_currency_name'}"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_variant_easy_edit_view" model="ir.ui.view">
+        <field name="name">product.product.form.easy.product.currency</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_variant_easy_edit_view" />
+        <field name="arch" type="xml">
+            <field name="currency_id" position="after">
+                <field name="sale_currency_name" invisible="1" />
+                <field name="cost_currency_name" invisible="1" />
+                <field name="has_movements" invisible="1" />
+            </field>
+            <xpath expr="//field[@name='lst_price']" position="after">
+                <field
+                    name="sale_price_currency_id"
+                    widget="many2one"
+                    nolabel="1"
+                    class="oe_inline o_product_currency"
+                    groups="base.group_multi_currency"
+                    domain="[('id', '!=', company_id.currency_id)]"
+                    options="{'no_create': True, 'no_open': True, 'placeholder_field': 'sale_currency_name'}"
+                />
+            </xpath>
+            <xpath expr="//field[@name='standard_price']" position="after">
+                <field
+                    name="cost_price_currency_id"
+                    widget="many2one"
+                    nolabel="1"
+                    class="oe_inline o_product_currency"
+                    groups="base.group_multi_currency"
+                    readonly="has_movements"
+                    domain="[('id', '!=', company_id.currency_id)]"
+                    options="{'no_create': True, 'no_open': True, 'placeholder_field': 'cost_currency_name'}"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
