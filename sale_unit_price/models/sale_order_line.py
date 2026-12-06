@@ -36,10 +36,7 @@ class SaleOrderLine(models.Model):
             if price is None:
                 continue
             order = self.env["sale.order"].browse(vals.get("order_id"))
-            currency = (
-                order.currency_id
-                or self.env.company.currency_id
-            )
+            currency = order.currency_id or self.env.company.currency_id
             vals["price_unit"] = float_round(
                 price, precision_digits=currency.price_precision
             )
