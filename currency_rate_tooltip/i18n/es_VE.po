@@ -1,0 +1,84 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* currency_rate_tooltip
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 02:58+0000\n"
+"PO-Revision-Date: 2026-12-06 02:58+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es_VE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: currency_rate_tooltip
+#. odoo-javascript
+#: code:addons/currency_rate_tooltip/static/src/components/exchange_rate_tooltip/exchange_rate_tooltip.xml:0
+msgid "Active Currency Rates"
+msgstr "Tasas de cambio activas"
+
+#. module: currency_rate_tooltip
+#: model:ir.model,name:currency_rate_tooltip.model_res_currency
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: currency_rate_tooltip
+#. odoo-javascript
+#: code:addons/currency_rate_tooltip/static/src/components/exchange_rate_tooltip/exchange_rate_tooltip.xml:0
+msgid "Currency Rates"
+msgstr "Tasas de cambio"
+
+#. module: currency_rate_tooltip
+#. odoo-javascript
+#: code:addons/currency_rate_tooltip/static/src/components/exchange_rate_tooltip/exchange_rate_tooltip.xml:0
+msgid "Date:"
+msgstr "Fecha:"
+
+#. module: currency_rate_tooltip
+#. odoo-javascript
+#: code:addons/currency_rate_tooltip/static/src/components/exchange_rate_tooltip/exchange_rate_tooltip.xml:0
+msgid "Loading rates..."
+msgstr "Cargando tasas..."
+
+#. module: currency_rate_tooltip
+#. odoo-javascript
+#: code:addons/currency_rate_tooltip/static/src/components/exchange_rate_tooltip/exchange_rate_tooltip.xml:0
+msgid "No active rates configured."
+msgstr "No hay tasas activas configuradas."
+
+#. module: currency_rate_tooltip
+#. odoo-python
+#: code:addons/currency_rate_tooltip/models/res_currency.py:0
+msgid "Only one currency can be shown in the systray."
+msgstr "Solo una moneda puede mostrarse en la barra de navegación."
+
+#. module: currency_rate_tooltip
+#. odoo-javascript
+#: code:addons/currency_rate_tooltip/static/src/components/exchange_rate_tooltip/exchange_rate_tooltip.xml:0
+msgid "Open Currencies"
+msgstr "Abrir monedas"
+
+#. module: currency_rate_tooltip
+#: model:ir.model.fields,field_description:currency_rate_tooltip.field_res_currency__show_in_rates_list
+msgid "Show in Rates List"
+msgstr "Mostrar en lista de tasas"
+
+#. module: currency_rate_tooltip
+#: model:ir.model.fields,field_description:currency_rate_tooltip.field_res_currency__show_in_systray
+msgid "Show in Systray"
+msgstr "Mostrar en barra de navegación"
+
+#. module: currency_rate_tooltip
+#: model:ir.model.fields,help:currency_rate_tooltip.field_res_currency__show_in_rates_list
+msgid "Show this currency in the exchange rate tooltip."
+msgstr "Muestra esta moneda en el tooltip de tasas de cambio."
+
+#. module: currency_rate_tooltip
+#: model:ir.model.fields,help:currency_rate_tooltip.field_res_currency__show_in_systray
+msgid "Show this currency rate directly in the systray."
+msgstr "Muestra la tasa de esta moneda directamente en la barra de navegación."

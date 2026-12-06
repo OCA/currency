@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_currency_form_inherit_currency_rate_tooltip" model="ir.ui.view">
+        <field name="name">res.currency.form.inherit.currency.rate.tooltip</field>
+        <field name="model">res.currency</field>
+        <field name="inherit_id" ref="base.view_currency_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='active']" position="after">
+                <field
+                    name="show_in_rates_list"
+                    widget="boolean_toggle"
+                    invisible="is_current_company_currency"
+                    groups="base.group_no_one"
+                />
+                <field
+                    name="show_in_systray"
+                    widget="boolean_toggle"
+                    invisible="is_current_company_currency"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
