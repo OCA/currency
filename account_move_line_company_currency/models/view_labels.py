@@ -9,11 +9,7 @@ COMPANY_CURRENCY_LABEL_FIELDS = (
 
 def apply_company_currency_labels(env, result):
     """Append the company currency symbol to the company-currency labels."""
-    fields = (
-        (result.get("models") or {})
-        .get("account.move.line", {})
-        .get("fields", {})
-    )
+    fields = (result.get("models") or {}).get("account.move.line", {}).get("fields", {})
     symbol = env.company.currency_id.symbol
     if not fields or not symbol:
         return result

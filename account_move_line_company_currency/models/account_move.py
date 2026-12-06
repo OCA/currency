@@ -12,6 +12,7 @@ class AccountMove(models.Model):
     lines_with_rate_difference = fields.Boolean(
         compute="_compute_lines_with_rate_difference",
     )
+
     @api.depends("line_ids.has_rate_difference")
     def _compute_lines_with_rate_difference(self):
         for move in self:
@@ -67,16 +68,6 @@ class AccountMove(models.Model):
                             )
                 move.tax_totals = totals
         return res
-
-
-
-
-
-
-
-
-
-
 
     def _account_currency_company_price_unit_from_foreign_unit(
         self, price_unit, rate=None

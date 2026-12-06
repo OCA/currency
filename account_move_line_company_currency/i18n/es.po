@@ -64,8 +64,13 @@ msgstr "Restablecer moneda de la compañía"
 
 #. module: account_move_line_company_currency
 #: model:ir.model.fields,field_description:account_move_line_company_currency.field_account_move_line__price_subtotal_currency
-msgid "Subtotal"
-msgstr "Subtotal"
+msgid "Subtotal in Company Currency"
+msgstr "Subtotal en moneda de la compañía"
+
+#. module: account_move_line_company_currency
+#: model:ir.model.fields,field_description:account_move_line_company_currency.field_account_move_line__price_total_currency
+msgid "Total in Company Currency"
+msgstr "Total en moneda de la compañía"
 
 #. module: account_move_line_company_currency
 #: model:ir.model,name:account_move_line_company_currency.model_account_tax

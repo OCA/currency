@@ -96,7 +96,9 @@ class TestCompanyCurrency(AccountTestInvoicingCommon):
         expected_subtotal = company_currency.round(expected_unit * 32)
         self.assertAlmostEqual(invoice.invoice_currency_rate, 2.0)
         self.assertAlmostEqual(line.price_subtotal, 143.15)
-        self.assertAlmostEqual(line.price_subtotal_currency, expected_subtotal, places=2)
+        self.assertAlmostEqual(
+            line.price_subtotal_currency, expected_subtotal, places=2
+        )
         self.assertAlmostEqual(line.price_total_currency, expected_subtotal, places=2)
         self.assertAlmostEqual(abs(line.balance), expected_subtotal, places=2)
         self.assertAlmostEqual(abs(line.amount_currency), 143.15, places=2)
@@ -106,7 +108,9 @@ class TestCompanyCurrency(AccountTestInvoicingCommon):
         invoice.action_post()
         self.assertAlmostEqual(abs(line.balance), expected_subtotal, places=2)
         self.assertAlmostEqual(abs(line.amount_currency), 143.15, places=2)
-        self.assertAlmostEqual(line.price_subtotal_currency, expected_subtotal, places=2)
+        self.assertAlmostEqual(
+            line.price_subtotal_currency, expected_subtotal, places=2
+        )
 
     def test_company_unit_price_uses_price_precision(self):
         company_currency = self.env.company.currency_id
@@ -291,8 +295,6 @@ class TestCompanyCurrency(AccountTestInvoicingCommon):
             invoice.tax_totals["company_currency_id"],
             invoice.company_currency_id.id,
         )
-
-
 
     def test_vendor_bill_company_unit_price_is_editable(self):
         bill = self._create_invoice(move_type="in_invoice")
@@ -1394,15 +1396,6 @@ class TestCompanyCurrency(AccountTestInvoicingCommon):
         zero_line.write({"price_unit_company_currency": 0.0})
         self.assertFalse(zero_line.manually_price_unit_company_currency)
 
-
-
-
-
-
-
-
-
-
     def test_apply_rounded_foreign_price_unit_guards(self):
         invoice = self._create_invoice()
         line = invoice.invoice_line_ids
@@ -1739,7 +1732,6 @@ class TestCompanyCurrency(AccountTestInvoicingCommon):
         invoice.action_post()
         self.assertAlmostEqual(sum(invoice.line_ids.mapped("balance")), 0.0, places=2)
         self.assertAlmostEqual(invoice.tax_totals["total_amount"], 58.03, places=2)
-
 
     def test_copy_invoice_recomputes_automatic_company_amounts(self):
         invoice = self._create_invoice()

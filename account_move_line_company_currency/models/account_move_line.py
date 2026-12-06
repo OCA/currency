@@ -21,7 +21,7 @@ class AccountMoveLine(models.Model):
     _inherit = "account.move.line"
 
     price_subtotal_currency = fields.Monetary(
-        string="Subtotal",
+        string="Subtotal in Company Currency",
         compute="_compute_price_subtotal_currency",
         inverse="_inverse_price_subtotal_currency",
         currency_field="company_currency_id",
@@ -30,7 +30,7 @@ class AccountMoveLine(models.Model):
         readonly=False,
     )
     price_total_currency = fields.Monetary(
-        string="Total",
+        string="Total in Company Currency",
         compute="_compute_price_total_currency",
         inverse="_inverse_price_total_currency",
         currency_field="company_currency_id",
