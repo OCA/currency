@@ -1,16 +1,16 @@
-import { Component, onWillStart, useState } from "@odoo/owl";
-import { Dropdown } from "@web/core/dropdown/dropdown";
-import { DropdownItem } from "@web/core/dropdown/dropdown_item";
-import { formatDate } from "@web/core/l10n/dates";
-import { registry } from "@web/core/registry";
-import { useService } from "@web/core/utils/hooks";
-import { formatFloat } from "@web/core/utils/numbers";
+import {Component, onWillStart, useState} from "@odoo/owl";
+import {Dropdown} from "@web/core/dropdown/dropdown";
+import {DropdownItem} from "@web/core/dropdown/dropdown_item";
+import {formatDate} from "@web/core/l10n/dates";
+import {formatFloat} from "@web/core/utils/numbers";
+import {registry} from "@web/core/registry";
+import {useService} from "@web/core/utils/hooks";
 
-const { DateTime } = luxon;
+const {DateTime} = luxon;
 
 export class ExchangeRateTooltip extends Component {
     static template = "currency_rate_tooltip.ExchangeRateTooltip";
-    static components = { Dropdown, DropdownItem };
+    static components = {Dropdown, DropdownItem};
 
     setup() {
         this.action = useService("action");
@@ -31,7 +31,7 @@ export class ExchangeRateTooltip extends Component {
     }
 
     formatRate(rate) {
-        return formatFloat(rate, { digits: [12, this.state.rate_precision] });
+        return formatFloat(rate, {digits: [12, this.state.rate_precision]});
     }
 
     async getRates() {
@@ -51,10 +51,8 @@ export class ExchangeRateTooltip extends Component {
     }
 }
 
-export const systrayItem = { Component: ExchangeRateTooltip };
+export const systrayItem = {Component: ExchangeRateTooltip};
 
-registry.category("systray").add(
-    "currency_rate_tooltip.exchange_rate_tooltip",
-    systrayItem,
-    { sequence: 1 }
-);
+registry
+    .category("systray")
+    .add("currency_rate_tooltip.exchange_rate_tooltip", systrayItem, {sequence: 1});

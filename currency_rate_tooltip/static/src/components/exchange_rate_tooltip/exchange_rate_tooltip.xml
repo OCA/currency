@@ -33,8 +33,8 @@
                         <div class="fw-bold px-3 py-1">
                             Currency Rates
                             <span class="text-muted">(<t
-                                    t-esc="state.company_currency"
-                                />)</span>
+                            t-esc="state.company_currency"
+                        />)</span>
                         </div>
                         <div class="px-3">
                             <table class="table table-sm table-borderless m-0">
@@ -47,18 +47,18 @@
                                         <tr>
                                             <td class="p-1">
                                                 <t t-esc="rate.name" /> (<t
-                                                    t-esc="rate.symbol"
-                                                />)
+                                                t-esc="rate.symbol"
+                                            />)
                                             </td>
                                             <td class="p-1 text-end">
                                                 1 <t t-esc="rate.symbol" />  ≈ <t
-                                                    t-esc="formatRate(rate.rate)"
-                                                />
+                                                t-esc="formatRate(rate.rate)"
+                                            />
                                                 <span class="ms-1">
-                                                    <t
-                                                        t-esc="rate.company_currency_symbol"
-                                                    />
-                                                </span>
+                                                <t
+                                                    t-esc="rate.company_currency_symbol"
+                                                />
+                                            </span>
                                             </td>
                                         </tr>
                                     </t>
