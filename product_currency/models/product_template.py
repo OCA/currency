@@ -13,7 +13,7 @@ class ProductTemplate(models.Model):
     )
     cost_price_currency_id = fields.Many2one(
         "res.currency",
-        "Cost Currency",
+        "Cost Price Currency",
         default=lambda self: self._default_cost_price_currency_id(),
         help="Currency for the cost. If empty, the company currency is used.",
     )

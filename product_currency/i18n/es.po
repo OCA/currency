@@ -19,8 +19,8 @@ msgstr ""
 #. module: product_currency
 #: model:ir.model.fields,field_description:product_currency.field_product_product__cost_price_currency_id
 #: model:ir.model.fields,field_description:product_currency.field_product_template__cost_price_currency_id
-msgid "Cost Currency"
-msgstr "Moneda del coste"
+msgid "Cost Price Currency"
+msgstr "Moneda del precio de coste"
 
 #. module: product_currency
 #: model:ir.model.fields,field_description:product_currency.field_product_product__cost_currency_name
