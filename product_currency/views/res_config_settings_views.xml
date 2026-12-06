@@ -1,0 +1,35 @@
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.product.currency</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="product.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='product_general_settings']" position="after">
+                <block title="Currency" id="product_currency_settings">
+                    <setting
+                        id="product_currency_default_sale_price_currency_setting"
+                        string="Default sales price currency"
+                        help="This currency is applied automatically to the sales price when creating products. Leave it empty to use the company currency."
+                        groups="base.group_multi_currency"
+                    >
+                        <field
+                            name="product_currency_default_sale_price_currency_id"
+                            options="{'no_create': True}"
+                        />
+                    </setting>
+                    <setting
+                        id="product_currency_default_cost_price_currency_setting"
+                        string="Default cost currency"
+                        help="This currency is applied automatically to the cost when creating products. Leave it empty to use the company currency."
+                        groups="base.group_multi_currency"
+                    >
+                        <field
+                            name="product_currency_default_cost_price_currency_id"
+                            options="{'no_create': True}"
+                        />
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
