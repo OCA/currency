@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="currency_rate_tooltip.ExchangeRateTooltip">
+        <Dropdown>
+            <button
+                class="btn btn-light"
+                title="Active Currency Rates"
+                aria-label="Active Currency Rates"
+            >
+                <i class="fa fa-money" role="img" />
+                <t t-if="state.featured">
+                    <span class="ms-1 fw-bold">
+                        <t t-esc="formatRate(state.featured.rate)" />
+                        <span class="ms-1">
+                            <t t-esc="state.featured.company_currency_symbol" />
+                        </span>
+                    </span>
+                </t>
+            </button>
+
+            <t t-set-slot="content">
+                <div class="o_currency_rate_tooltip p-2">
+                    <t t-if="state.loading">
+                        <DropdownItem>
+                            <span>Loading rates...</span>
+                        </DropdownItem>
+                    </t>
+
+                    <t t-elif="state.rates.length">
+                        <div class="fw-bold px-3 py-1">
+                            Date: <t t-esc="currentDate" />
+                        </div>
+                        <div class="fw-bold px-3 py-1">
+                            Currency Rates
+                            <span class="text-muted">(<t
+                                    t-esc="state.company_currency"
+                                />)</span>
+                        </div>
+                        <div class="px-3">
+                            <table class="table table-sm table-borderless m-0">
+                                <tbody>
+                                    <t
+                                        t-foreach="state.rates"
+                                        t-as="rate"
+                                        t-key="rate_index"
+                                    >
+                                        <tr>
+                                            <td class="p-1">
+                                                <t t-esc="rate.name" /> (<t
+                                                    t-esc="rate.symbol"
+                                                />)
+                                            </td>
+                                            <td class="p-1 text-end">
+                                                1 <t t-esc="rate.symbol" />  ≈ <t
+                                                    t-esc="formatRate(rate.rate)"
+                                                />
+                                                <span class="ms-1">
+                                                    <t
+                                                        t-esc="rate.company_currency_symbol"
+                                                    />
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+
+                    <t t-else="">
+                        <DropdownItem>
+                            <span>No active rates configured.</span>
+                        </DropdownItem>
+                    </t>
+
+                    <div class="border-top mt-2 pt-2">
+                        <DropdownItem onSelected="() => this.openCurrencies()">
+                            <i class="fa fa-cog me-1" role="img" />
+                            Open Currencies
+                        </DropdownItem>
+                    </div>
+                </div>
+            </t>
+        </Dropdown>
+    </t>
+</templates>
