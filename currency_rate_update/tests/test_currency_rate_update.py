@@ -9,7 +9,7 @@ from dateutil.relativedelta import relativedelta
 from freezegun import freeze_time
 
 from odoo import fields
-from odoo.tests import tagged
+from odoo.tests import new_test_user, tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
@@ -54,6 +54,35 @@ class TestCurrencyRateUpdate(AccountTestInvoicingCommon):
     def test_error_ECB(self):
         with mock.patch(_ECB_provider_class + "._obtain_rates", return_value=None):
             self.ecb_provider._update(self.today, self.today)
+
+    def test_error_logged_for_accountant(self):
+        """An accountant can only read providers: a failed update by them is
+        still logged on the provider, without an access error."""
+        accountant = new_test_user(
+            self.env,
+            login="rate_update_accountant",
+            groups="account.group_account_manager",
+            company_id=self.company.id,
+            company_ids=[(6, 0, self.company.ids)],
+        )
+        with (
+            mock.patch(
+                _ECB_provider_class + "._obtain_rates",
+                side_effect=ConnectionError("Service unavailable"),
+            ),
+            self.assertLogs(
+                "odoo.addons.currency_rate_update.models.res_currency_rate_provider",
+                level="WARNING",
+            ) as logs,
+        ):
+            self.ecb_provider.with_user(accountant)._update(self.today, self.today)
+        self.assertIn("failed to obtain data", logs.output[0])
+        message = self.ecb_provider.message_ids.filtered(
+            lambda m: m.subject == "Currency Rate Provider Failure"
+        )
+        self.assertEqual(len(message), 1)
+        self.assertIn("Service unavailable", message.body)
+        self.assertEqual(message.author_id, accountant.partner_id)
 
     def test_update_ECB_today(self):
         """No checks are made since today may not be a banking day"""
