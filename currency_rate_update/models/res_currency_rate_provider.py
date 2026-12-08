@@ -143,7 +143,8 @@ class ResCurrencyRateProvider(models.Model):
                     ),
                     exc_info=True,
                 )
-                provider.message_post(
+                # Accountants can run the update but can only read providers
+                provider.sudo().message_post(
                     subject=self.env._("Currency Rate Provider Failure"),
                     body=self.env._(
                         'Currency Rate Provider "%(name)s" failed to obtain data'
