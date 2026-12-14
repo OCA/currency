@@ -6,48 +6,58 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 21:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: currency_old_rate_notify
 #: model_terms:ir.ui.view,arch_db:currency_old_rate_notify.res_config_settings_view_form
+#, fuzzy
 msgid "<span class=\"col-lg-1 o_light_label oe_inline\">days</span>"
-msgstr ""
+msgstr "<span class=\"col-lg-1 o_light_label oe_inline\">días</span>"
 
 #. module: currency_old_rate_notify
 #: model_terms:ir.ui.view,arch_db:currency_old_rate_notify.res_config_settings_view_form
+#, fuzzy
 msgid "<span class=\"o_form_label\">Warn when currency rates are too old</span>"
 msgstr ""
+"<span class=\"o_form_label\">Avisar cando os tipos de cambio sexan demasiado "
+"antigos</span>"
 
 #. module: currency_old_rate_notify
 #: model:ir.model,name:currency_old_rate_notify.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: currency_old_rate_notify
 #: model:ir.model,name:currency_old_rate_notify.model_res_currency_rate
+#, fuzzy
 msgid "Currency Rate"
-msgstr ""
+msgstr "Tipo de cambio"
 
 #. module: currency_old_rate_notify
 #. odoo-python
 #: code:addons/currency_old_rate_notify/models/res_currency_rate.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Currency rates older than %d days"
-msgstr ""
+msgstr "Tipos de cambio cunha antigüidade superior a %d días"
 
 #. module: currency_old_rate_notify
 #: model:ir.actions.server,name:currency_old_rate_notify.notify_rates_too_old_cron_ir_actions_server
 #: model:ir.cron,cron_name:currency_old_rate_notify.notify_rates_too_old_cron
+#, fuzzy
 msgid "Currency rates: notify if too old"
-msgstr ""
+msgstr "Tipos de cambio: notificar se son demasiado antigos"
 
 #. module: currency_old_rate_notify
 #: model:ir.model.fields,field_description:currency_old_rate_notify.field_res_config_settings__currency_old_rate_notify_days
+#, fuzzy
 msgid "Warn when currency rates are older than"
-msgstr ""
+msgstr "Avisar cando os tipos de cambio sexan máis antigos que"
