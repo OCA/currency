@@ -1,0 +1,658 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* currency_rate_daily_confirm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 19:34+0000\n"
+"PO-Revision-Date: 2026-12-26 19:34+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: currency_rate_daily_confirm
+#: model:res.groups,comment:currency_rate_daily_confirm.group_set_rate
+msgid ""
+"\n"
+"            Accept the published exchange rate of the day or set an own one,\n"
+"            while it is still to decide.\n"
+"        "
+msgstr "Aceptar el tipo de cambio publicado del día o poner uno propio, mientras no se haya decidido."
+
+#. module: currency_rate_daily_confirm
+#: model:res.groups,comment:currency_rate_daily_confirm.group_change_rate
+msgid ""
+"\n"
+"            Change the exchange rate of a day that is already decided.\n"
+"        "
+msgstr "Cambiar el tipo de cambio de un día que ya se decidió."
+
+#. module: currency_rate_daily_confirm
+#. odoo-python
+#: code:addons/currency_rate_daily_confirm/models/res_currency_rate_confirmation.py:0
+msgid "%(currency)s on %(date)s"
+msgstr "%(currency)s del %(date)s"
+
+#. module: currency_rate_daily_confirm
+#. odoo-python
+#: code:addons/currency_rate_daily_confirm/models/res_currency_rate_confirmation.py:0
+msgid ""
+"%(provider)s published %(rate)s for %(date)s. The rate of the day stays "
+"%(decided)s."
+msgstr "%(provider)s publicó %(rate)s para el %(date)s. El tipo de cambio del día sigue en %(decided)s."
+
+#. module: currency_rate_daily_confirm
+#: model_terms:ir.ui.view,arch_db:currency_rate_daily_confirm.res_currency_rate_confirm_wizard_view_form
+msgid ""
+".\n"
+"                    <span invisible=\"can_set_own\">\n"
+"                        Only a user who can change a decided exchange rate can change it.\n"
+"                    </span>"
+msgstr ". <span invisible=\"can_set_own\"> Solo quien puede cambiar un tipo de cambio ya decidido puede cambiarlo. </span>"
+
+#. module: currency_rate_daily_confirm
+#: model_terms:ir.ui.view,arch_db:currency_rate_daily_confirm.res_currency_rate_confirm_wizard_view_form
+msgid "Accept the suggested rate"
+msgstr "Aceptar el sugerido"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de excepción de actividad"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Planes de actividades"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__activity_state
+msgid "Activity State"
+msgstr "Estado de la actividad"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono del tipo de actividad"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_company__currency_rate_daily_notice
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_config_settings__currency_rate_daily_notice
+msgid "Ask for the exchange rate every morning"
+msgstr "Preguntar el tipo de cambio cada mañana"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de adjuntos"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields.selection,name:currency_rate_daily_confirm.selection__res_currency_rate_confirmation__origin__document
+msgid "Before Posting a Document"
+msgstr "Antes de confirmar un documento"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__can_set_own
+msgid "Can Set Own"
+msgstr "Puede poner el propio"
+
+#. module: currency_rate_daily_confirm
+#: model_terms:ir.ui.view,arch_db:currency_rate_daily_confirm.res_currency_rate_confirm_wizard_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: currency_rate_daily_confirm
+#: model_terms:ir.ui.view,arch_db:currency_rate_daily_confirm.res_currency_rate_confirmation_view_form
+msgid "Change"
+msgstr "Cambiar"
+
+#. module: currency_rate_daily_confirm
+#: model:res.groups,name:currency_rate_daily_confirm.group_change_rate
+msgid "Change a decided exchange rate of the day"
+msgstr "Cambiar un tipo de cambio del día ya decidido"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model,name:currency_rate_daily_confirm.model_res_company
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__company_id
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__company_currency_id
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__company_currency_id
+msgid "Company Currency"
+msgstr "Moneda de la empresa"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model,name:currency_rate_daily_confirm.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__confirmation_id
+msgid "Confirmation"
+msgstr "Confirmación"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__create_uid
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__create_date
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__currency_id
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__currency_id
+#: model_terms:ir.ui.view,arch_db:currency_rate_daily_confirm.res_currency_rate_confirmation_view_search
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model,name:currency_rate_daily_confirm.model_res_currency_rate
+msgid "Currency Rate"
+msgstr "Tipo de cambio"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.module.module,shortdesc:base.module_currency_rate_daily_confirm
+msgid "Currency Rate Daily Confirmation"
+msgstr "Tipo de cambio del día"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__date
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__date
+msgid "Date"
+msgstr "Fecha"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,help:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__provider_rate_date
+#: model:ir.model.fields,help:currency_rate_daily_confirm.field_res_currency_rate_confirmation__provider_rate_date
+msgid ""
+"Day the published rate is for. It is an earlier one when nothing was "
+"published for this date, as on a holiday."
+msgstr "Día para el que se publicó el tipo de cambio. Es uno anterior cuando no se publicó nada para esta fecha, como en un día festivo."
+
+#. module: currency_rate_daily_confirm
+#: model_terms:ir.ui.view,arch_db:currency_rate_daily_confirm.res_currency_rate_confirmation_view_form
+msgid "Decide"
+msgstr "Decidir"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.actions.server,name:currency_rate_daily_confirm.res_currency_rate_confirmation_action_today
+#: model:ir.ui.menu,name:currency_rate_daily_confirm.menu_currency_rate_daily_today
+msgid "Decide Today's Exchange Rate"
+msgstr "Decidir el tipo de cambio de hoy"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model,name:currency_rate_daily_confirm.model_res_currency_rate_confirm_wizard
+msgid "Decide the Exchange Rate of the Day"
+msgstr "Decidir el tipo de cambio del día"
+
+#. module: currency_rate_daily_confirm
+#: model:mail.activity.type,summary:currency_rate_daily_confirm.mail_activity_type_rate_of_the_day
+msgid "Decide the exchange rate of the day"
+msgstr "Decidir el tipo de cambio del día"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.module.module,summary:base.module_currency_rate_daily_confirm
+msgid ""
+"Decide the exchange rate of the day before posting a customer document in a "
+"foreign currency: the published one or your own"
+msgstr "Decidir el tipo de cambio del día antes de confirmar un documento de cliente en otra moneda: el publicado o el propio"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__decided
+#: model:ir.model.fields.selection,name:currency_rate_daily_confirm.selection__res_currency_rate_confirmation__state__confirmed
+msgid "Decided"
+msgstr "Decidido"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__confirmed_by_id
+msgid "Decided By"
+msgstr "Decidido por"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__origin
+msgid "Decided From"
+msgstr "Decidido desde"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__confirmed_on
+msgid "Decided On"
+msgstr "Decidido el"
+
+#. module: currency_rate_daily_confirm
+#. odoo-python
+#: code:addons/currency_rate_daily_confirm/models/res_currency_rate_confirmation.py:0
+msgid "Decided by %s."
+msgstr "Lo decidió %s."
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__difference
+msgid "Difference"
+msgstr "Diferencia"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_account_move__display_name
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_account_payment__display_name
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_account_payment_register__display_name
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_company__display_name
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate__display_name
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__display_name
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: currency_rate_daily_confirm
+#. odoo-python
+#: code:addons/currency_rate_daily_confirm/wizards/res_currency_rate_confirm_wizard.py:0
+#: model:ir.model,name:currency_rate_daily_confirm.model_res_currency_rate_confirmation
+#: model:ir.ui.menu,name:currency_rate_daily_confirm.menu_currency_rate_daily
+msgid "Exchange Rate of the Day"
+msgstr "Tipo de cambio del día"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.actions.act_window,name:currency_rate_daily_confirm.res_currency_rate_confirmation_action
+#: model:ir.ui.menu,name:currency_rate_daily_confirm.menu_currency_rate_daily_list
+msgid "Exchange Rates of the Day"
+msgstr "Tipos de cambio del día"
+
+#. module: currency_rate_daily_confirm
+#. odoo-python
+#: code:addons/currency_rate_daily_confirm/models/res_currency_rate_confirmation.py:0
+msgid "Exchange rate of %(currency)s on %(date)s"
+msgstr "Tipo de cambio de %(currency)s del %(date)s"
+
+#. module: currency_rate_daily_confirm
+#: model:mail.activity.type,name:currency_rate_daily_confirm.mail_activity_type_rate_of_the_day
+msgid "Exchange rate of the day"
+msgstr "Tipo de cambio del día"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__has_message
+msgid "Has Message"
+msgstr "Tiene mensaje"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_account_move__id
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_account_payment__id
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_account_payment_register__id
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_company__id
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_config_settings__id
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate__id
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__id
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__id
+msgid "ID"
+msgstr "ID"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__activity_exception_icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,help:currency_rate_daily_confirm.field_res_currency_rate_confirmation__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icono que indica una actividad de excepción."
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,help:currency_rate_daily_confirm.field_res_currency_rate_confirmation__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, hay mensajes nuevos que requieren su atención."
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,help:currency_rate_daily_confirm.field_res_currency_rate_confirmation__message_has_error
+#: model:ir.model.fields,help:currency_rate_daily_confirm.field_res_currency_rate_confirmation__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model,name:currency_rate_daily_confirm.model_account_move
+msgid "Journal Entry"
+msgstr "Asiento contable"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__write_uid
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__write_date
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,help:currency_rate_daily_confirm.field_res_currency_rate_confirmation__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Icono de Material Symbols, por ejemplo checklist"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields.selection,name:currency_rate_daily_confirm.selection__res_currency_rate_confirmation__origin__menu
+msgid "Menu"
+msgstr "Menú"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega del mensaje"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields.selection,name:currency_rate_daily_confirm.selection__res_currency_rate_confirmation__origin__notice
+msgid "Morning Activity"
+msgstr "Actividad de la mañana"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__move_ids
+msgid "Move"
+msgstr "Asiento"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Fecha límite de mi actividad"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__rate
+msgid "My Rate"
+msgstr "Mi tipo de cambio"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Fecha límite de la siguiente actividad"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumen de la siguiente actividad"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo de la siguiente actividad"
+
+#. module: currency_rate_daily_confirm
+#: model_terms:ir.ui.view,arch_db:currency_rate_daily_confirm.res_currency_rate_confirm_wizard_view_form
+msgid ""
+"No rate was published for this date. The suggested rate is\n"
+"                    the one Odoo has:"
+msgstr "No se publicó tipo de cambio para esta fecha. El sugerido es el que tiene Odoo:"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,help:currency_rate_daily_confirm.field_res_currency_rate_confirmation__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,help:currency_rate_daily_confirm.field_res_currency_rate_confirmation__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: currency_rate_daily_confirm
+#. odoo-python
+#: code:addons/currency_rate_daily_confirm/models/res_currency_rate_confirmation.py:0
+msgid ""
+"Only a user who can set the exchange rate of the day can use a rate other "
+"than the suggested one."
+msgstr "Solo quien puede fijar el tipo de cambio del día puede usar uno distinto al sugerido."
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__origin
+msgid "Origin"
+msgstr "Origen"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields.selection,name:currency_rate_daily_confirm.selection__res_currency_rate_confirmation__source__own
+#: model_terms:ir.ui.view,arch_db:currency_rate_daily_confirm.res_currency_rate_confirmation_view_search
+msgid "Own Rate"
+msgstr "Tipo de cambio propio"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model,name:currency_rate_daily_confirm.model_account_payment_register
+msgid "Pay"
+msgstr "Pagar"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model,name:currency_rate_daily_confirm.model_account_payment
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__payment_ids
+msgid "Payment"
+msgstr "Pago"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__payment_register_id
+msgid "Payment Register"
+msgstr "Registro de pago"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields.selection,name:currency_rate_daily_confirm.selection__res_currency_rate_confirmation__origin__pos
+msgid "Point of Sale"
+msgstr "Punto de venta"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields.selection,name:currency_rate_daily_confirm.selection__res_currency_rate_confirmation__origin__auto
+msgid "Posted Without Asking"
+msgstr "Confirmado sin preguntar"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__provider_id
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__provider_id
+msgid "Provider"
+msgstr "Proveedor"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__provider_rate_date
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__provider_rate_date
+msgid "Published For"
+msgstr "Publicado para"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__provider_rate
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__provider_rate
+#: model:ir.model.fields.selection,name:currency_rate_daily_confirm.selection__res_currency_rate_confirmation__source__provider
+msgid "Published Rate"
+msgstr "Tipo de cambio publicado"
+
+#. module: currency_rate_daily_confirm
+#: model_terms:ir.ui.view,arch_db:currency_rate_daily_confirm.res_currency_rate_confirm_wizard_view_form
+msgid "Published by"
+msgstr "Publicado por"
+
+#. module: currency_rate_daily_confirm
+#: model_terms:ir.ui.view,arch_db:currency_rate_daily_confirm.res_currency_rate_confirm_wizard_view_form
+msgid "Published rate"
+msgstr "Tipo de cambio publicado"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields.selection,name:currency_rate_daily_confirm.selection__res_currency_rate_confirmation__source__existing
+msgid "Rate Already in Odoo"
+msgstr "El que ya tenía Odoo"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__decided_rate
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__rate
+msgid "Rate of the Day"
+msgstr "Tipo de cambio del día"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,help:currency_rate_daily_confirm.field_res_currency_rate_confirmation__difference
+msgid "Rate of the day minus the published rate."
+msgstr "Tipo de cambio del día menos el publicado."
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega del SMS"
+
+#. module: currency_rate_daily_confirm
+#: model:res.groups,name:currency_rate_daily_confirm.group_set_rate
+msgid "Set the exchange rate of the day"
+msgstr "Fijar el tipo de cambio del día"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__source
+msgid "Source"
+msgstr "Fuente"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirmation__state
+msgid "State"
+msgstr "Estado"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,help:currency_rate_daily_confirm.field_res_currency_rate_confirmation__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "Estado según las actividades\nVencida: ya pasó la fecha límite\nHoy: la fecha de la actividad es hoy\nPlanificada: actividades futuras."
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__suggested_rate
+msgid "Suggested Rate"
+msgstr "Tipo de cambio sugerido"
+
+#. module: currency_rate_daily_confirm
+#. odoo-python
+#: code:addons/currency_rate_daily_confirm/models/res_currency_rate_confirmation.py:0
+msgid "The exchange rate must be greater than zero."
+msgstr "El tipo de cambio debe ser mayor que cero."
+
+#. module: currency_rate_daily_confirm
+#. odoo-python
+#: code:addons/currency_rate_daily_confirm/models/res_currency_rate_confirmation.py:0
+msgid ""
+"The exchange rate of %(date)s is already decided. Only a user who can change"
+" a decided exchange rate can change it."
+msgstr "El tipo de cambio del %(date)s ya se decidió. Solo quien puede cambiar un tipo de cambio ya decidido puede cambiarlo."
+
+#. module: currency_rate_daily_confirm
+#: model_terms:ir.ui.view,arch_db:currency_rate_daily_confirm.res_currency_rate_confirm_wizard_view_form
+msgid "The exchange rate of this day is already decided:"
+msgstr "El tipo de cambio de este día ya se decidió:"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.constraint,message:currency_rate_daily_confirm.constraint_res_currency_rate_confirmation_company_currency_date_uniq
+msgid ""
+"There is already an exchange rate of the day for this company, currency and "
+"date."
+msgstr "Ya hay un tipo de cambio del día para esta empresa, moneda y fecha."
+
+#. module: currency_rate_daily_confirm
+#. odoo-python
+#: code:addons/currency_rate_daily_confirm/models/res_currency_rate_confirmation.py:0
+msgid "There is no other active currency."
+msgstr "No hay otra moneda activa."
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields.selection,name:currency_rate_daily_confirm.selection__res_currency_rate_confirmation__state__pending
+#: model_terms:ir.ui.view,arch_db:currency_rate_daily_confirm.res_currency_rate_confirmation_view_search
+msgid "To Decide"
+msgstr "Por decidir"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,help:currency_rate_daily_confirm.field_res_currency_rate_confirmation__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de la actividad de excepción del registro."
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,help:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__decided_rate
+#: model:ir.model.fields,help:currency_rate_daily_confirm.field_res_currency_rate_confirmation__rate
+msgid ""
+"Units of the company currency per unit of the currency used on this date."
+msgstr "Unidades de la moneda de la empresa por unidad de la moneda que se usan en esta fecha."
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,help:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__provider_rate
+#: model:ir.model.fields,help:currency_rate_daily_confirm.field_res_currency_rate_confirmation__provider_rate
+msgid ""
+"Units of the company currency per unit of the currency, as the provider "
+"published it."
+msgstr "Unidades de la moneda de la empresa por unidad de la moneda, como las publicó el proveedor."
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,help:currency_rate_daily_confirm.field_res_currency_rate_confirm_wizard__rate
+msgid "Units of the company currency per unit of the currency."
+msgstr "Unidades de la moneda de la empresa por unidad de la moneda."
+
+#. module: currency_rate_daily_confirm
+#: model_terms:ir.ui.view,arch_db:currency_rate_daily_confirm.res_currency_rate_confirm_wizard_view_form
+msgid "Use my rate"
+msgstr "Usar el mío"
+
+#. module: currency_rate_daily_confirm
+#: model:ir.model.fields,help:currency_rate_daily_confirm.field_res_company__currency_rate_daily_notice
+#: model:ir.model.fields,help:currency_rate_daily_confirm.field_res_config_settings__currency_rate_daily_notice
+msgid ""
+"When a provider publishes the exchange rate of a day, the users who can set "
+"it get an activity to accept it or set their own. They can dismiss it: the "
+"rate is always asked before posting a customer document in a foreign "
+"currency."
+msgstr "Cuando un proveedor publica el tipo de cambio de un día, quienes pueden fijarlo reciben una actividad para aceptarlo o poner el suyo. Pueden descartarla: el tipo de cambio siempre se pide antes de confirmar un documento de cliente en otra moneda."
+
+#. module: currency_rate_daily_confirm
+#: model_terms:ir.ui.view,arch_db:currency_rate_daily_confirm.res_config_settings_view_form
+msgid ""
+"When the exchange rate of a day is published, the users who can set it get "
+"an activity to accept it or set their own. The rate is always asked before "
+"posting a customer document in a foreign currency."
+msgstr "Cuando se publica el tipo de cambio de un día, quienes pueden fijarlo reciben una actividad para aceptarlo o poner el suyo. El tipo de cambio siempre se pide antes de confirmar un documento de cliente en otra moneda."

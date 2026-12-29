@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 La Casa del Carpintero
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html). -->
+<odoo noupdate="1">
+    <record id="mail_activity_type_rate_of_the_day" model="mail.activity.type">
+        <field name="name">Exchange rate of the day</field>
+        <field name="summary">Decide the exchange rate of the day</field>
+        <field name="icon">currency_exchange</field>
+        <field name="res_model">res.currency.rate.confirmation</field>
+    </record>
+</odoo>

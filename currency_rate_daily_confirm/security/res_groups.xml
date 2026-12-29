@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 La Casa del Carpintero
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html). -->
+<odoo>
+    <record id="group_set_rate" model="res.groups">
+        <field name="name">Set the exchange rate of the day</field>
+        <field name="comment">
+            Accept the published exchange rate of the day or set an own one,
+            while it is still to decide.
+        </field>
+        <field name="implied_ids" eval="[Command.link(ref('base.group_user'))]" />
+    </record>
+    <record id="group_change_rate" model="res.groups">
+        <field name="name">Change a decided exchange rate of the day</field>
+        <field name="comment">
+            Change the exchange rate of a day that is already decided.
+        </field>
+        <field name="implied_ids" eval="[Command.link(ref('group_set_rate'))]" />
+    </record>
+</odoo>
