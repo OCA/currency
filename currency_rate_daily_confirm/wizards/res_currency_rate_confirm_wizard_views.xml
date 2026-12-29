@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 La Casa del Carpintero
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html). -->
+<odoo>
+    <record id="res_currency_rate_confirm_wizard_view_form" model="ir.ui.view">
+        <field name="name">res.currency.rate.confirm.wizard.form</field>
+        <field name="model">res.currency.rate.confirm.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="decided" invisible="1" />
+                <field name="can_set_own" invisible="1" />
+                <div class="alert alert-warning" role="alert" invisible="not decided">
+                    The exchange rate of this day is already decided:
+                    <field name="decided_rate" class="oe_inline" />.
+                    <span invisible="can_set_own">
+                        Only a user who can change a decided exchange rate can change it.
+                    </span>
+                </div>
+                <group>
+                    <field name="currency_id" readonly="1" />
+                    <field name="date" readonly="1" />
+                    <field name="company_id" groups="base.group_multi_company" />
+                </group>
+                <group invisible="not provider_rate">
+                    <field name="provider_rate" string="Published rate" readonly="1" />
+                    <field name="provider_id" string="Published by" readonly="1" />
+                    <field name="provider_rate_date" readonly="1" />
+                </group>
+                <div class="alert alert-info" role="alert" invisible="provider_rate">
+                    No rate was published for this date. The suggested rate is
+                    the one Odoo has:
+                    <field name="suggested_rate" class="oe_inline" readonly="1" />.
+                </div>
+                <group invisible="not can_set_own">
+                    <field name="rate" />
+                    <field name="company_currency_id" invisible="1" />
+                </group>
+                <footer>
+                    <button
+                        name="action_accept_suggested"
+                        string="Accept the suggested rate"
+                        type="object"
+                        class="btn-primary"
+                        invisible="decided and not can_set_own"
+                        data-hotkey="q"
+                    />
+                    <button
+                        name="action_use_own"
+                        string="Use my rate"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="not can_set_own"
+                        data-hotkey="w"
+                    />
+                    <button string="Cancel" special="cancel" data-hotkey="x" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

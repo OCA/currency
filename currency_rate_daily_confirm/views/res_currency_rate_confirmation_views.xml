@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 La Casa del Carpintero
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html). -->
+<odoo>
+    <record id="res_currency_rate_confirmation_view_list" model="ir.ui.view">
+        <field name="name">res.currency.rate.confirmation.list</field>
+        <field name="model">res.currency.rate.confirmation</field>
+        <field name="arch" type="xml">
+            <list
+                create="0"
+                edit="0"
+                delete="0"
+                decoration-warning="state == 'pending'"
+            >
+                <field name="date" />
+                <field name="currency_id" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="provider_rate" />
+                <field name="rate" />
+                <field name="difference" optional="show" />
+                <field name="source" />
+                <field name="origin" optional="show" />
+                <field name="confirmed_by_id" optional="show" />
+                <field name="confirmed_on" optional="hide" />
+                <field name="state" />
+                <field name="activity_ids" widget="list_activity" optional="hide" />
+            </list>
+        </field>
+    </record>
+
+    <record id="res_currency_rate_confirmation_view_form" model="ir.ui.view">
+        <field name="name">res.currency.rate.confirmation.form</field>
+        <field name="model">res.currency.rate.confirmation</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button
+                        name="action_decide"
+                        string="Decide"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state != 'pending'"
+                    />
+                    <button
+                        name="action_decide"
+                        string="Change"
+                        type="object"
+                        invisible="state != 'confirmed'"
+                        groups="currency_rate_daily_confirm.group_change_rate"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="date" />
+                            <field name="currency_id" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
+                        </group>
+                        <group>
+                            <field name="provider_rate" />
+                            <field name="provider_id" />
+                            <field name="provider_rate_date" />
+                        </group>
+                        <group>
+                            <field name="rate" />
+                            <field name="difference" />
+                            <field name="source" />
+                        </group>
+                        <group>
+                            <field name="origin" />
+                            <field name="confirmed_by_id" />
+                            <field name="confirmed_on" />
+                        </group>
+                    </group>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="res_currency_rate_confirmation_view_search" model="ir.ui.view">
+        <field name="name">res.currency.rate.confirmation.search</field>
+        <field name="model">res.currency.rate.confirmation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="currency_id" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="date" />
+                <filter
+                    name="pending"
+                    string="To Decide"
+                    domain="[('state', '=', 'pending')]"
+                />
+                <filter
+                    name="own"
+                    string="Own Rate"
+                    domain="[('source', '=', 'own')]"
+                />
+                <separator />
+                <filter
+                    name="group_currency"
+                    string="Currency"
+                    context="{'group_by': 'currency_id'}"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="res_currency_rate_confirmation_action" model="ir.actions.act_window">
+        <field name="name">Exchange Rates of the Day</field>
+        <field name="res_model">res.currency.rate.confirmation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="res_currency_rate_confirmation_action_today" model="ir.actions.server">
+        <field name="name">Decide Today's Exchange Rate</field>
+        <field name="model_id" ref="model_res_currency_rate_confirmation" />
+        <field name="group_ids" eval="[Command.link(ref('group_set_rate'))]" />
+        <field name="state">code</field>
+        <field name="code">action = model.action_decide_today()</field>
+    </record>
+
+    <menuitem
+        id="menu_currency_rate_daily"
+        name="Exchange Rate of the Day"
+        parent="account.menu_finance_receivables"
+        sequence="90"
+        groups="currency_rate_daily_confirm.group_set_rate,account.group_account_invoice"
+    >
+        <menuitem
+            id="menu_currency_rate_daily_today"
+            action="res_currency_rate_confirmation_action_today"
+            sequence="10"
+            groups="currency_rate_daily_confirm.group_set_rate"
+        />
+        <menuitem
+            id="menu_currency_rate_daily_list"
+            action="res_currency_rate_confirmation_action"
+            sequence="20"
+        />
+    </menuitem>
+
+    <!-- Only the buttons on the screen show the window: code that posts
+         takes the rate Odoo has. -->
+    <record id="view_move_form" model="ir.ui.view">
+        <field name="name">account.move.form.currency.rate.daily.confirm</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_post'][2]" position="attributes">
+                <attribute
+                    name="context"
+                >{'validate_analytic': True, 'disable_abnormal_invoice_detection': False, 'currency_rate_confirmation_ask': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_payment_form" model="ir.ui.view">
+        <field name="name">account.payment.form.currency.rate.daily.confirm</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_post']" position="attributes">
+                <attribute
+                    name="context"
+                >{'currency_rate_confirmation_ask': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_payment_register_form" model="ir.ui.view">
+        <field
+            name="name"
+        >account.payment.register.form.currency.rate.daily.confirm</field>
+        <field name="model">account.payment.register</field>
+        <field name="inherit_id" ref="account.view_account_payment_register_form" />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//footer/button[@name='action_create_payments'][1]"
+                position="attributes"
+            >
+                <attribute
+                    name="context"
+                >{'currency_rate_confirmation_ask': True}</attribute>
+            </xpath>
+            <xpath
+                expr="//footer/button[@name='action_create_payments'][2]"
+                position="attributes"
+            >
+                <attribute
+                    name="context"
+                >{'currency_rate_confirmation_ask': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
