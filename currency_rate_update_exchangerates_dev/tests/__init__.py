@@ -1,0 +1,1 @@
+from . import test_currency_rate_update_exchangerates_dev
